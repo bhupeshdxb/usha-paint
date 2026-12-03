@@ -1,0 +1,21 @@
+{
+  "id": "/",
+  "name": "USHA PAINTS",
+  "short_name": "USHA PAINTS",
+  "description": "USHA PAINTS — Give your walls a life. Paint solutions since 1981.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
+  "background_color": "#f8f6f1",
+  "theme_color": "#f8f6f1",
+  "icons": [
+    {
+      "src": "/assets/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
