@@ -58,11 +58,21 @@
     <section class="products section-pad" id="products">
       <div class="section-kicker">02 / Made for every surface</div>
       <div class="section-heading"><div><h2>Find the right<br><em>finish.</em></h2></div><p>From the walls inside your home to exterior surfaces, wood and metal — explore paint solutions for different needs and applications.</p></div>
-      <div class="product-grid">
-        <a class="product-card product-large" href="#contact"><div class="product-photo"><img src="assets/product-interior.jpg" alt="USHA interior paint product"><span class="card-arrow">↗</span></div><div class="product-meta"><span>01 / WALL FINISHES</span><h3>Interior paints</h3><p>Emulsions and acrylic distempers for interior walls.</p></div></a>
-        <a class="product-card" href="#contact"><div class="product-photo"><img src="assets/product-exterior.jpg" alt="USHA exterior paint product"><span class="card-arrow">↗</span></div><div class="product-meta"><span>02 / WEATHER-facing</span><h3>Exterior paints</h3><p>Exterior emulsions and protective wall primers.</p></div></a>
-        <a class="product-card" href="#contact"><div class="product-photo"><img src="assets/product-enamel.jpg" alt="USHA enamel paint product"><span class="card-arrow">↗</span></div><div class="product-meta"><span>03 / WOOD & METAL</span><h3>Enamel paints</h3><p>Synthetic and furniture enamel finishes.</p></div></a>
-        <a class="product-card" href="#contact"><div class="product-photo"><img src="assets/product-metal.jpg" alt="USHA metal coating application"><span class="card-arrow">↗</span></div><div class="product-meta"><span>04 / PREPARATION & PROTECTION</span><h3>Primers & specialty</h3><p>Wall, damp resistance, red oxide, wood and specialty coatings.</p></div></a>
+      <div class="product-family">
+        <div class="family-heading"><span>01</span><h3>Solvent based paint</h3></div>
+        <div class="product-grid product-grid-two">
+          <a class="product-card" href="#contact"><div class="product-photo"><img src="assets/product-enamel.jpg" alt="USHA synthetic enamel paint"><span class="card-arrow">↗</span></div><div class="product-meta"><span>SOLVENT BASED</span><h3>Enamel paint</h3><p>For wood and metal surfaces.</p></div></a>
+          <a class="product-card" href="#contact"><div class="product-photo"><img src="assets/product-metal.jpg" alt="USHA red oxide primer product category"><span class="card-arrow">↗</span></div><div class="product-meta"><span>SOLVENT BASED</span><h3>Red oxide primer</h3><p>Primer category for metal surfaces.</p></div></a>
+        </div>
+      </div>
+      <div class="product-family water-family">
+        <div class="family-heading"><span>02</span><h3>Water based paint</h3></div>
+        <div class="product-grid product-grid-four">
+          <a class="product-card" href="#contact"><div class="product-photo"><img src="assets/product-exterior.jpg" alt="USHA wall primer product category"><span class="card-arrow">↗</span></div><div class="product-meta"><span>WATER BASED</span><h3>Wall primers</h3><p>For interior and exterior walls.</p></div></a>
+          <a class="product-card" href="#contact"><div class="product-photo"><img src="assets/product-interior.jpg" alt="USHA distemper product category"><span class="card-arrow">↗</span></div><div class="product-meta"><span>WATER BASED</span><h3>Distempers</h3><p>For interior walls.</p></div></a>
+          <a class="product-card" href="#contact"><div class="product-photo"><img src="assets/product-interior.jpg" alt="USHA interior emulsion paint"><span class="card-arrow">↗</span></div><div class="product-meta"><span>WATER BASED</span><h3>Emulsion paints</h3><p>For interior and exterior use.</p></div></a>
+          <a class="product-card" href="#contact"><div class="product-photo"><img src="assets/product-exterior.jpg" alt="USHA premium finish emulsion paint"><span class="card-arrow">↗</span></div><div class="product-meta"><span>WATER BASED</span><h3>Premium finish emulsion</h3><p>For both interior and exterior use. Contact us for product details.</p></div></a>
+        </div>
       </div>
       <div class="product-footer"><span>Also available: floor coat, road marking, aluminium, golden, metallic and heat-reflective paints.</span><a class="under-link" href="#contact">Ask about our range <span>↗</span></a></div>
     </section>
@@ -87,7 +97,16 @@
     </section>
   </main>
   <footer id="contact">
-    <div class="footer-top"><div class="footer-brand"><p>Give your walls a life.</p></div><div class="footer-message"><div class="section-kicker">Let’s start a conversation</div><h2>Bring your next<br><em>idea to life.</em></h2><a class="button button-red" href="mailto:ushapaints1981@gmail.com?subject=USHA%20PAINTS%20Enquiry">Send an enquiry <span>↗</span></a></div></div>
+    <div class="footer-top"><div class="footer-brand"><div class="footer-wordmark">USHA <span>PAINTS</span></div><p>Give your walls a life.</p><div class="footer-invite">Have a project in mind, or need help choosing the right paint? Send us a message and our team will get back to you.</div></div><div class="footer-message"><div class="section-kicker">Let’s start a conversation</div><h2>Bring your next<br><em>idea to life.</em></h2><form class="enquiry-form" action="https://formsubmit.co/ushapaints1981@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New enquiry from USHA PAINTS website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <div class="form-row"><label>Your name<input type="text" name="name" placeholder="Enter your name" autocomplete="name" required></label><label>Phone number<input type="tel" name="phone" placeholder="Your contact number" autocomplete="tel" required></label></div>
+        <label>Product category<select name="interest" required><option value="">Select a product category</option><option>Solvent based paint — Enamel paint</option><option>Solvent based paint — Red oxide primer</option><option>Water based paint — Wall primers (interior / exterior)</option><option>Water based paint — Distempers (interior)</option><option>Water based paint — Emulsion paints (interior / exterior)</option><option>Water based paint — Premium finish emulsion (both)</option></select></label>
+        <label class="form-message-label">Your message<textarea name="message" rows="2" placeholder="Tell us briefly what you need..." required></textarea></label>
+        <button class="button button-red enquiry-submit" type="submit">Send enquiry <span>↗</span></button>
+        <p class="form-note">Your enquiry will be sent to the USHA PAINTS team.</p>
+      </form></div></div>
     <div class="footer-details"><div><span class="footer-label">VISIT US</span><p>C/21, Sardar Estate, Ajwa Road,<br>Vadodara – 390019, Gujarat, India</p></div><div><span class="footer-label">CALL US</span><p><a href="tel:+918000932228">+91 80009 32228</a></p></div><div><span class="footer-label">EMAIL US</span><p><a href="mailto:ushapaints1981@gmail.com">ushapaints1981@gmail.com</a></p></div><div><span class="footer-label">EXPLORE</span><p><a href="#products">Products</a><br><a href="#projects">Projects</a></p></div></div>
     <div class="footer-bottom"><span>© <span id="year"></span> USHA PAINTS. All rights reserved.</span><span>Established 1981 · Vadodara, India</span><a href="#home">Back to top ↑</a></div>
   </footer>
