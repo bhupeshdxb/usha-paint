@@ -31,3 +31,6 @@ footer{background:var(--paper);padding:76px 9% 0}.footer-top{display:grid;grid-t
 .footer-wordmark{font:800 28px var(--display);letter-spacing:-.06em;color:var(--red)}
 .footer-wordmark span{font-size:15px;letter-spacing:.12em;color:var(--ink);margin-left:5px}
 @media(max-width:720px){.product-grid-two,.product-grid-four{grid-template-columns:repeat(2,minmax(0,1fr))}.form-row{grid-template-columns:1fr;gap:0}.enquiry-form{max-width:100%}.footer-invite{max-width:330px}}
+
+.pack-sizes{margin:-8px 0 22px;color:#727983;font:400 11px/1.8 var(--sans);letter-spacing:.01em}
+.pack-sizes strong{color:var(--red);font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:9px;margin-right:5px}
