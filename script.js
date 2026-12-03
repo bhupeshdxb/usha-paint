@@ -13,3 +13,12 @@ if (toggle && nav) {
   }));
 }
 document.getElementById('year').textContent = new Date().getFullYear();
+
+// Register the PWA service worker on secure origins (HTTPS or localhost).
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch((error) => {
+      console.error("USHA PAINTS offline support could not be enabled:", error);
+    });
+  });
+}
