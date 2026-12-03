@@ -62,3 +62,25 @@ footer{background:var(--paper);padding:76px 9% 0}.footer-top{display:grid;grid-t
 @media(max-width:1000px){.family-heading{align-items:flex-start;flex-direction:column}.pack-sizes{justify-content:flex-start}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.hero{display:flex;flex-direction:column}.hero-visual{min-height:360px;height:360px}.hero-image{object-fit:contain;object-position:center}.hero-image-wash{background:linear-gradient(0deg,rgba(248,245,239,.15),transparent 45%)}.vertical-note{right:12px;top:18px;font-size:8px}.family-heading h3{font-size:22px}.pack-sizes{gap:6px}.pack-label{width:100%;margin-bottom:2px}.pack-sizes strong{font-size:11px;padding:7px 9px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 13px}.product-photo{height:195px}.product-meta p{font-size:10px;line-height:1.65}.solvent-family{margin-top:45px;padding-top:32px}}
 @media(max-width:390px){.product-photo{height:165px}.pack-sizes strong{padding:6px 8px}}
+
+
+/* Expanded project gallery using photographs from the company presentation */
+.project-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.project-gallery .project{height:350px}
+.project-gallery .project img{object-fit:cover;object-position:center}
+.project-gallery .project figcaption b{max-width:92%;line-height:1.3}
+@media(max-width:720px){.project-gallery{grid-template-columns:1fr;gap:14px}.project-gallery .project{height:270px}.project-gallery .project figcaption b{font-size:15px}}
+
+/* Compact enquiry form and text-only footer brand mark; header retains the official logo */
+.footer-wordmark{font:800 30px var(--display);letter-spacing:-.06em;color:var(--red)}
+.footer-wordmark span{font-size:15px;letter-spacing:.12em;color:var(--ink);margin-left:5px}
+.footer-invite{max-width:260px;font-size:11px;line-height:1.8;color:#727983;margin-top:18px}
+.enquiry-form{max-width:650px}
+.enquiry-form label{display:flex;flex-direction:column;gap:7px;margin-bottom:12px;font-size:9px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#596474}
+.enquiry-form input,.enquiry-form select,.enquiry-form textarea{width:100%;border:1px solid #ded9d0;border-radius:0;background:#fff;padding:11px 12px;font:400 11px var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);outline:none}
+.enquiry-form input:focus,.enquiry-form select:focus,.enquiry-form textarea:focus{border-color:var(--red);box-shadow:0 0 0 2px #d7193212}
+.enquiry-form textarea{resize:vertical;min-height:72px}
+.enquiry-form input::placeholder,.enquiry-form textarea::placeholder{color:#9ba1a8}
+.enquiry-submit{border:0;cursor:pointer;font-family:var(--sans);margin-top:2px}
+.form-note{font-size:9px;color:#89909a;margin:9px 0 0}
+@media(max-width:720px){.footer-wordmark{font-size:27px}.enquiry-form{max-width:100%}.enquiry-form .form-row{grid-template-columns:1fr;gap:0}}
