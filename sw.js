@@ -7,7 +7,6 @@ const APP_SHELL = [
   "/manifest.webmanifest",
   "/assets/app-icon.svg",
   "/assets/usha-logo.jpg",
-  "/assets/usha-flagship.jpg",
   "/assets/story-gmers.jpg",
   "/assets/product-interior.jpg",
   "/assets/product-exterior.jpg",
