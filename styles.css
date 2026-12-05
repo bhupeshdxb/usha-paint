@@ -108,3 +108,57 @@ footer{background:var(--paper);padding:76px 9% 0}.footer-top{display:grid;grid-t
 .legacy-closing p{font-size:13px;line-height:1.9;color:#626d79;margin:0 0 12px}
 .legacy-closing p:last-child{margin-bottom:0}
 @media(max-width:720px){.legacy-intro{margin:42px 0 18px;padding:26px 0}.generation-card{grid-template-columns:42px 1fr;gap:16px;padding:32px 0}.generation-marker span{width:34px;height:34px;font-size:12px}.next-generation-grid{grid-template-columns:1fr;gap:14px}.next-generation-grid>div{padding:20px}.legacy-closing{padding:22px 20px;margin:30px 0 0;border-left:0;border-top:3px solid var(--red);width:100%;box-sizing:border-box}.legacy-closing p{font-size:12px;line-height:1.8}}
+
+
+/* Paint Knowledge Base */
+.knowledge{background:#fff}
+.knowledge-heading{margin-bottom:30px}
+.knowledge-intro{max-width:900px;margin:0 0 58px;padding:28px 32px;background:#f3f0ea;border-left:3px solid var(--red)}
+.knowledge-intro p{font-size:14px;line-height:1.9;color:#596575;margin:0}
+.knowledge-block{margin:0 0 58px}
+.knowledge-subhead{display:grid;grid-template-columns:42px 1fr;gap:18px;align-items:start;margin-bottom:24px}
+.knowledge-subhead>span{font:800 12px var(--display);color:var(--red);border:1px solid #e4d5d0;width:34px;height:34px;display:grid;place-items:center;border-radius:50%}
+.knowledge-subhead h3{font:700 clamp(22px,2.7vw,30px)/1.2 var(--display);letter-spacing:-.04em;margin:2px 0 8px}
+.knowledge-subhead p{font-size:12px;line-height:1.8;color:var(--muted);max-width:760px;margin:0}
+.ingredient-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.ingredient-card{padding:20px;background:#f8f6f1;border:1px solid var(--line);min-width:0}
+.ingredient-card h4,.paint-layers h4{font:700 15px var(--display);margin:17px 0 8px}
+.ingredient-card p,.paint-layers p{font-size:11px;line-height:1.75;color:#69727e;margin:0}
+.ingredient-visual{height:86px;display:flex;align-items:center;justify-content:center;gap:7px;background:#eeebe4;overflow:hidden}
+.ingredient-binder span{width:17px;height:48px;border-radius:9px;background:#c4a36d;transform:rotate(25deg)}
+.ingredient-binder span:nth-child(2){height:62px;background:#b47b50;transform:rotate(-15deg)}
+.ingredient-binder span:nth-child(3){height:38px;background:#d8c39c;transform:rotate(35deg)}
+.ingredient-pigment i{width:17px;height:17px;border-radius:50%;background:#d71932;box-shadow:0 24px 0 #d8ad63}
+.ingredient-pigment i:nth-child(2){background:#405c79;transform:translateY(-9px)}
+.ingredient-pigment i:nth-child(3){background:#c58c4b;transform:translateY(7px)}
+.ingredient-pigment i:nth-child(4){background:#8b9a8b;transform:translateY(-5px)}
+.ingredient-pigment i:nth-child(5){background:#786c83;transform:translateY(9px)}
+.ingredient-solvent span{width:18px;height:48px;border:2px solid #7798a7;border-radius:3px 3px 8px 8px;background:linear-gradient(to top,#9fc8d2 55%,transparent 55%);transform:rotate(8deg)}
+.ingredient-solvent span:nth-child(2){height:60px;transform:rotate(-7deg)}
+.ingredient-solvent span:nth-child(3){height:39px}
+.ingredient-additives b{width:14px;height:14px;background:#d8ad63;border-radius:3px;transform:rotate(45deg)}
+.ingredient-additives b:nth-child(2){background:#829a91;width:20px;height:20px}
+.ingredient-additives b:nth-child(3){background:#bd6c64;width:11px;height:11px}
+.ingredient-additives b:nth-child(4){background:#7b879b;width:17px;height:17px}
+.knowledge-note{font-size:11px;line-height:1.8;color:#77818d;margin:17px 0 0}
+.table-scroll{width:100%;overflow-x:auto;border:1px solid var(--line);-webkit-overflow-scrolling:touch}
+.knowledge-table{width:100%;border-collapse:collapse;background:#fff;font-size:12px;line-height:1.65;text-align:left}
+.knowledge-table th,.knowledge-table td{padding:14px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.knowledge-table thead th{background:#f3f0ea;color:var(--ink);font-size:10px;letter-spacing:.06em;text-transform:uppercase;font-weight:800}
+.knowledge-table tbody th{font-weight:700;color:#34445a;min-width:155px}
+.knowledge-table td{color:#687383}
+.knowledge-table tbody tr:last-child th,.knowledge-table tbody tr:last-child td{border-bottom:0}
+.paint-layers{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.paint-layers article{position:relative;padding:18px;background:#f8f6f1;border:1px solid var(--line);min-width:0}
+.layer-number{font-size:10px;font-weight:800;color:var(--red)}
+.layer-swatch{height:12px;margin-top:17px;border-radius:1px}
+.layer-surface{background:repeating-linear-gradient(135deg,#c7bcae 0 4px,#e1d9ce 4px 8px)}
+.layer-primer{background:#d8c9a9}
+.layer-undercoat{background:#b7c4c0}
+.layer-topcoat{background:#d71932}
+.knowledge-closing{margin-top:72px;padding:38px 42px;background:#f3f0ea;border-top:3px solid var(--red)}
+.knowledge-closing h3{font:700 clamp(24px,3vw,34px)/1.25 var(--display);letter-spacing:-.04em;max-width:760px;margin:15px 0}
+.knowledge-closing p{font-size:12px;line-height:1.8;color:#687383;max-width:700px}
+.knowledge-closing .under-link{display:inline-block;margin-top:8px}
+@media(max-width:1000px){.ingredient-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.paint-layers{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.knowledge{padding-top:68px;padding-bottom:72px}.knowledge-heading{grid-template-columns:1fr;gap:18px}.knowledge-intro{padding:22px 20px;margin-bottom:42px}.knowledge-block{margin-bottom:44px}.knowledge-subhead{grid-template-columns:34px 1fr;gap:12px}.knowledge-subhead h3{font-size:22px}.ingredient-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ingredient-card{padding:14px}.ingredient-visual{height:68px}.ingredient-card h4{font-size:13px;margin-top:13px}.ingredient-card p{font-size:10px}.knowledge-table{min-width:620px;font-size:11px}.knowledge-table th,.knowledge-table td{padding:11px 12px}.paint-layers{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.paint-layers article{padding:14px}.paint-layers h4{font-size:13px}.paint-layers p{font-size:10px}.knowledge-closing{margin-top:48px;padding:26px 22px}.knowledge-closing h3{font-size:25px}}
