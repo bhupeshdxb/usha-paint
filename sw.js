@@ -1,4 +1,4 @@
-const CACHE_NAME = "usha-paints-v3";
+const CACHE_NAME = "usha-paints-v4";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -19,7 +19,8 @@ const APP_SHELL = [
   "/assets/project-residential-modern.jpg",
   "/assets/project-residential-interior.jpg",
   "/assets/project-apartment-building.jpg",
-  "/assets/project-residential-home.jpg"
+  "/assets/project-residential-home.jpg",
+  "/assets/paint-application-stages.svg"
 ];
 
 self.addEventListener("install", (event) => {
