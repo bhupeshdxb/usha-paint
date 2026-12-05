@@ -162,3 +162,24 @@ footer{background:var(--paper);padding:76px 9% 0}.footer-top{display:grid;grid-t
 .knowledge-closing .under-link{display:inline-block;margin-top:8px}
 @media(max-width:1000px){.ingredient-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.paint-layers{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.knowledge{padding-top:68px;padding-bottom:72px}.knowledge-heading{grid-template-columns:1fr;gap:18px}.knowledge-intro{padding:22px 20px;margin-bottom:42px}.knowledge-block{margin-bottom:44px}.knowledge-subhead{grid-template-columns:34px 1fr;gap:12px}.knowledge-subhead h3{font-size:22px}.ingredient-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.ingredient-card{padding:14px}.ingredient-visual{height:68px}.ingredient-card h4{font-size:13px;margin-top:13px}.ingredient-card p{font-size:10px}.knowledge-table{min-width:620px;font-size:11px}.knowledge-table th,.knowledge-table td{padding:11px 12px}.paint-layers{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.paint-layers article{padding:14px}.paint-layers h4{font-size:13px}.paint-layers p{font-size:10px}.knowledge-closing{margin-top:48px;padding:26px 22px}.knowledge-closing h3{font-size:25px}}
+
+
+/* Original explanatory diagram: stages in a paint application system */
+.coating-diagram{margin-top:30px;padding:30px 28px 22px;background:#f6f1e9;border:1px solid #e9e0d4;border-radius:12px}
+.coating-diagram-title{font:700 17px var(--display);letter-spacing:-.02em;text-align:center;margin-bottom:25px;color:var(--ink)}
+.coating-steps{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr 28px 1fr;align-items:center;gap:8px}
+.coating-step{text-align:center;min-width:0}
+.coating-step-label{font-size:9px;letter-spacing:.1em;font-weight:800;color:var(--red)}
+.coating-step h4{font:700 14px var(--display);margin:12px 0 5px}
+.coating-step p{font-size:10px;line-height:1.55;color:#687383;margin:0;min-height:31px}
+.coating-arrow{font-size:23px;color:#b4a797;text-align:center;margin-top:18px}
+.coating-can{height:88px;position:relative;width:76px;margin:14px auto 0}
+.can-lid{position:absolute;top:8px;left:8px;width:60px;height:13px;border-radius:50%;background:#8b9296;border:3px solid #727a80;z-index:2}
+.can-body{position:absolute;top:14px;left:10px;width:56px;height:65px;border-radius:5px 5px 13px 13px;background:linear-gradient(90deg,#b8b8b2,#e0ddd5 48%,#aaa9a3);border:1px solid #9b9a94}
+.can-neutral{background:linear-gradient(90deg,#c2b8a9,#e9e0d3 48%,#b5aa9b)}
+.can-primer{background:linear-gradient(to bottom,#e5d6b6 0 55%,#bca67d 55%);border-color:#a99169}
+.can-undercoat{background:linear-gradient(to bottom,#d8e0d9 0 55%,#91a69d 55%);border-color:#83998f}
+.can-topcoat{background:linear-gradient(to bottom,#e5e0d8 0 38%,#d71932 38% 82%,#aaa39a 82%);border-color:#9b8f86}
+.can-tool{position:absolute;width:7px;height:53px;right:0;top:-4px;background:#b96d35;border-radius:4px;transform:rotate(35deg);transform-origin:bottom center;box-shadow:0 0 0 2px #f6f1e9}
+.coating-diagram-foot{font-size:9px;color:#7b8188;text-align:center;margin-top:23px;line-height:1.6}
+@media(max-width:720px){.coating-diagram{padding:22px 14px 17px;margin-top:24px}.coating-diagram-title{font-size:15px;margin-bottom:20px}.coating-steps{grid-template-columns:1fr 16px 1fr;gap:10px 4px}.coating-step:nth-of-type(5){grid-column:1}.coating-step:nth-of-type(7){grid-column:3}.coating-arrow{font-size:18px;margin-top:15px}.coating-step-label{font-size:8px}.coating-step h4{font-size:13px}.coating-step p{font-size:9px;min-height:27px}.coating-can{transform:scale(.88);transform-origin:center;margin-top:9px;height:78px}.coating-diagram-foot{font-size:9px;margin-top:17px}}
