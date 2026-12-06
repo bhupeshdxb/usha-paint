@@ -315,3 +315,8 @@ footer{background:var(--paper);padding:76px 9% 0}.footer-top{display:grid;grid-t
 .visualiser-variation:hover{border-color:var(--red);color:var(--red)}
 #visualiser-save-variation:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:720px){#visualiser-before-canvas{max-height:none}.visualiser-history-actions{gap:6px}.visualiser-history-actions .visualiser-tool{flex:1}}
+
+/* Smart wall selection tool */
+.visualiser-tools{flex-wrap:wrap}
+.visualiser-tool[data-tool="smart"]{border-color:#b9c5d1}
+.visualiser-tool[data-tool="smart"].active{background:#a52b39;border-color:#a52b39}
