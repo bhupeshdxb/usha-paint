@@ -163,11 +163,12 @@ if ("serviceWorker" in navigator) {
     button.className = "visualiser-variation";
     button.textContent = name + " · " + (document.querySelector(`.shade-choice[data-colour="${activeColour}"] span`)?.textContent || activeColour);
     button.addEventListener("click", () => {
-      restoreMask(variations[variations.findIndex(v => v.name === name)].mask);
-      activeColour = variations.find(v => v.name === name).colour;
-      opacity.value = variations.find(v => v.name === name).opacity;
+      const variation = variations.find(v => v.name === name);
+      activeColour = variation.colour;
+      opacity.value = variation.opacity;
       opacityValue.textContent = opacity.value + "%";
       document.querySelectorAll(".shade-choice").forEach(b => b.classList.toggle("selected", b.dataset.colour === activeColour));
+      restoreMask(variation.mask);
       setStatus(name + " restored");
     });
     variationList.appendChild(button);
