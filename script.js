@@ -126,33 +126,38 @@ if ("serviceWorker" in navigator) {
   opacity.addEventListener("input", () => { opacityValue.value=opacity.value+"%"; opacityValue.textContent=opacity.value+"%"; if(photo) render(); });
   document.getElementById("visualiser-clear").addEventListener("click", () => { if(!photo)return; maskCtx.clearRect(0,0,mask.width,mask.height); previewDirty=false; render(); });
   document.getElementById("visualiser-reset").addEventListener("click", () => { if(!photo)return; maskCtx.clearRect(0,0,mask.width,mask.height); activeColour="#F2E8D5"; document.querySelectorAll(".shade-choice").forEach(b=>b.classList.toggle("selected",b.dataset.colour===activeColour)); opacity.value=65; opacityValue.textContent="65%"; previewDirty=false; render(); });
-  download.addEventListener("click", () => {
-    if (!photo) return;
-    const dataUrl = canvas.toDataURL("image/png");
-    const filename = "usha-paints-room-preview.png";
-    // iOS Safari/PWA: use the native share sheet so the user can Save Image or Save to Files.
+  download.addEventListener("click", async () => {
+    if (!photo) { setStatus("Upload a photo first."); return; }
+    download.disabled = true;
+    setStatus("Preparing your preview…");
     try {
-      const base64 = dataUrl.split(",")[1];
-      const binary = atob(base64);
-      const bytes = new Uint8Array(binary.length);
-      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-      const file = new File([bytes], filename, { type: "image/png" });
-      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
-        navigator.share({ files: [file], title: "USHA PAINTS room preview" }).catch(error => {
-          if (error.name !== "AbortError") setStatus("Sharing was unavailable. Opening the preview so you can save it.");
-          if (error.name !== "AbortError") window.open(dataUrl, "_blank");
-        });
-        return;
+      const blob = await new Promise((resolve, reject) => canvas.toBlob(value => value ? resolve(value) : reject(new Error("Image export failed")), "image/png"));
+      const file = new File([blob], "usha-paints-room-preview.png", { type: "image/png" });
+      if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
+        try {
+          await navigator.share({ files: [file], title: "USHA PAINTS room preview" });
+          setStatus("Preview shared. Choose Save Image or Save to Files in the iPhone share menu.");
+          return;
+        } catch (error) {
+          if (error && error.name === "AbortError") { setStatus("Share cancelled. Tap Save / Share preview to try again."); return; }
+          // Fall through to an in-page image view if iOS rejects file sharing.
+        }
       }
-    } catch (_) { /* Continue to the browser fallback below. */ }
-    // Fallback: open the image; on iPhone, long-press it and choose Save to Photos.
-    const opened = window.open(dataUrl, "_blank");
-    if (!opened) {
-      const link = document.createElement("a");
-      link.href = dataUrl;
-      link.download = filename;
-      link.click();
-      setStatus("If no file appears, open the preview and use Share to save it.");
+      const imageUrl = URL.createObjectURL(blob);
+      const viewer = window.open("", "_blank");
+      if (viewer) {
+        viewer.document.write('<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>USHA PAINTS preview</title><style>body{margin:0;padding:16px;background:#171717;color:white;font:16px -apple-system;text-align:center}img{display:block;max-width:100%;height:auto;margin:16px auto}p{line-height:1.5}</style></head><body><p>Touch and hold the image, then choose <b>Save to Photos</b> or use the Share button.</p><img id="preview" alt="USHA PAINTS room colour preview"></body></html>');
+        viewer.document.close();
+        viewer.document.getElementById("preview").src = imageUrl;
+        setStatus("Preview opened. Touch and hold it to save to Photos.");
+      } else {
+        setStatus("Your browser blocked the preview window. Allow pop-ups, then try again.");
+      }
+    } catch (error) {
+      console.error("USHA PAINTS preview save failed:", error);
+      setStatus("Could not prepare the image. Please try again.");
+    } finally {
+      download.disabled = false;
     }
   });
 })();
