@@ -81,20 +81,9 @@ if ("serviceWorker" in navigator) {
       if (!smartStrokes.length) {
         model.setImage(photo);
       }
-      // A tiny multi-point positive stroke is more reliable than a
-      // single point in browser builds of the Interactive Segmenter.
-      const nx = point.x / canvas.width;
-      const ny = point.y / canvas.height;
-      const radiusX = Math.min(0.004, 3 / canvas.width);
-      const radiusY = Math.min(0.004, 3 / canvas.height);
       smartStrokes.push({
         brushMode: 1,
-        point: [
-          { x: Math.max(0, nx - radiusX), y: ny },
-          { x: nx, y: ny },
-          { x: Math.min(1, nx + radiusX), y: ny },
-          { x: nx, y: Math.min(1, ny + radiusY) }
-        ],
+        point: [{ x: point.x / canvas.width, y: point.y / canvas.height }],
         isCompleted: true
       });
       const result = model.segment(smartStrokes);
