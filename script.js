@@ -133,6 +133,7 @@ if ("serviceWorker" in navigator) {
     updateHistoryButtons();
   }
   function restoreMask(imageData) {
+    smartStrokes = [];
     maskCtx.clearRect(0, 0, mask.width, mask.height);
     maskCtx.putImageData(imageData, 0, 0);
     previewDirty = true;
@@ -287,6 +288,7 @@ if ("serviceWorker" in navigator) {
     if(!photo)return;
     saveHistory();
     maskCtx.clearRect(0,0,mask.width,mask.height);
+    smartStrokes = [];
     previewDirty=false; render();
   });
   document.getElementById("visualiser-reset").addEventListener("click", () => {
