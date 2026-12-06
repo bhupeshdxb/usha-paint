@@ -273,3 +273,33 @@ footer{background:var(--paper);padding:76px 9% 0}.footer-top{display:grid;grid-t
 .visualiser-disclaimer{font-size:10px;line-height:1.8;color:#7c838b;margin:17px 0 0;max-width:980px}
 @media(max-width:900px){.visualiser-workspace{grid-template-columns:1fr}.visualiser-controls{order:2}.visualiser-preview-wrap{order:1}.visualiser-canvas-wrap{min-height:280px}}
 @media(max-width:720px){.visualiser-section{padding-top:68px;padding-bottom:72px}.visualiser-heading{grid-template-columns:1fr;gap:15px}.visualiser-controls{padding:17px}.visualiser-preview-wrap{padding:10px}.visualiser-canvas-wrap{min-height:230px}.visualiser-preview-top{align-items:flex-start;flex-direction:column;gap:5px}.visualiser-preview-top span{text-align:left}.visualiser-palette{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.visualiser-actions{align-items:flex-start;flex-direction:column;gap:5px}}
+
+
+/* Visualiser upload panel: high-visibility, touch-friendly photo picker */
+.visualiser-controls .visualiser-upload{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  justify-content:center!important;gap:8px!important;width:100%!important;min-height:116px!important;
+  box-sizing:border-box!important;padding:22px!important;margin:0!important;
+  border:2px dashed #c9273c!important;border-radius:10px!important;
+  background:#fff8f6!important;color:#20344d!important;cursor:pointer!important;
+  text-align:left!important;position:relative!important;z-index:1!important;
+}
+.visualiser-controls .visualiser-upload .upload-symbol{
+  display:grid!important;place-items:center!important;width:38px!important;height:38px!important;
+  border-radius:50%!important;background:#d71932!important;color:#fff!important;
+  font-size:25px!important;font-weight:700!important;line-height:1!important;
+}
+.visualiser-controls .visualiser-upload strong{display:block!important;font-size:15px!important;line-height:1.4!important;color:#20344d!important}
+.visualiser-controls .visualiser-upload small{display:block!important;font-size:11px!important;line-height:1.5!important;color:#687383!important}
+.visualiser-controls .visualiser-upload:active{background:#f9e9e7!important}
+.visualiser-controls .visualiser-upload:focus-within,.visualiser-controls .visualiser-upload:focus{outline:3px solid #d7193240!important;outline-offset:3px!important}
+.visualiser-controls .visualiser-upload::after{content:"Choose photo";display:inline-flex;align-items:center;justify-content:center;margin-top:5px;padding:10px 16px;border-radius:4px;background:#d71932;color:#fff;font:700 11px var(--sans);letter-spacing:.02em}
+.visualiser-controls .visualiser-upload .upload-symbol{order:0}
+.visualiser-controls .visualiser-upload strong{order:1}
+.visualiser-controls .visualiser-upload small{order:2}
+.visualiser-controls .visualiser-upload::after{order:3}
+@media(max-width:720px){
+  .visualiser-controls .visualiser-upload{min-height:125px!important;padding:18px!important}
+  .visualiser-controls .visualiser-upload strong{font-size:14px!important}
+  .visualiser-controls .visualiser-upload small{font-size:10px!important}
+}
