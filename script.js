@@ -51,69 +51,142 @@ if ("serviceWorker" in navigator) {
   let photo = null, activeTool = "paint", activeColour = "#F2E8D5";
   let drawing = false, previewDirty = false;
   let undoStack = [], redoStack = [], variations = [];
-  let segmenter = null, segmenterPromise = null, smartStrokes = [];
-  const smartModelUrl = "https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouch/resolve/main/interactive_segmentation.task";
-  async function getSegmenter() {
-    if (segmenter) return segmenter;
-    if (!segmenterPromise) {
-      segmenterPromise = (async () => {
-        setStatus("Loading smart selection · first use downloads the on-device model…");
-        const visionTasks = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs");
-        const vision = await visionTasks.FilesetResolver.forVisionTasks(
-          "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm"
-        );
-        const instance = await visionTasks.InteractiveSegmenter.createFromOptions(vision, {
-          baseOptions: { modelAssetPath: smartModelUrl, delegate: "CPU" }
+  let wallSegmenter = null, wallSegmenterPromise = null, wallLabels = null;
+  const wallModelId = "Xenova/segformer-b0-finetuned-ade-512-512";
+
+  async function getWallSegmenter() {
+    if (wallSegmenter) return wallSegmenter;
+    if (!wallSegmenterPromise) {
+      wallSegmenterPromise = (async () => {
+        setStatus("Loading wall detection model · first use downloads a small on-device model…");
+        const transformers = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2");
+        transformers.env.allowLocalModels = false;
+        transformers.env.useBrowserCache = true;
+        return await transformers.pipeline("image-segmentation", wallModelId, {
+          device: "wasm",
+          dtype: "q8"
         });
-        return instance;
       })().catch(error => {
-        segmenterPromise = null;
+        wallSegmenterPromise = null;
         throw error;
       });
     }
-    segmenter = await segmenterPromise;
-    return segmenter;
+    wallSegmenter = await wallSegmenterPromise;
+    return wallSegmenter;
   }
+
+  async function getWallLabels() {
+    if (wallLabels) return wallLabels;
+    const segmenter = await getWallSegmenter();
+    setStatus("Analysing the room · detecting wall surfaces…");
+    const transformers = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.2");
+    const modelImage = await transformers.RawImage.fromCanvas(beforeCanvas);
+    const results = await segmenter(modelImage);
+    const wallResult = results.find(item => String(item.label).toLowerCase() === "wall");
+    if (!wallResult || !wallResult.mask || !wallResult.mask.data) {
+      throw new Error("The room model did not identify a wall surface");
+    }
+    wallLabels = {
+      data: wallResult.mask.data,
+      width: wallResult.mask.width,
+      height: wallResult.mask.height,
+      channels: wallResult.mask.channels || 1
+    };
+    return wallLabels;
+  }
+
+  function connectedWallAt(point, labels) {
+    const width = labels.width, height = labels.height;
+    const count = width * height;
+    const channels = labels.channels;
+    const binary = new Uint8Array(count);
+    for (let i = 0; i < count; i++) {
+      binary[i] = labels.data[i * channels] >= 128 ? 1 : 0;
+    }
+
+    const sx = Math.max(0, Math.min(width - 1, Math.round(point.x / canvas.width * (width - 1))));
+    const sy = Math.max(0, Math.min(height - 1, Math.round(point.y / canvas.height * (height - 1))));
+    let seed = sy * width + sx;
+    if (!binary[seed]) {
+      const maxRadius = Math.max(8, Math.round(Math.min(width, height) * 0.075));
+      let bestDistance = Infinity;
+      let bestSeed = -1;
+      for (let dy = -maxRadius; dy <= maxRadius; dy++) {
+        const y = sy + dy;
+        if (y < 0 || y >= height) continue;
+        for (let dx = -maxRadius; dx <= maxRadius; dx++) {
+          const x = sx + dx;
+          if (x < 0 || x >= width) continue;
+          const distance = dx * dx + dy * dy;
+          if (distance < bestDistance && binary[y * width + x]) {
+            bestDistance = distance;
+            bestSeed = y * width + x;
+          }
+        }
+      }
+      if (bestSeed < 0) throw new Error("Tap closer to the centre of the wall");
+      seed = bestSeed;
+    }
+
+    const visited = new Uint8Array(count);
+    const queue = new Int32Array(count);
+    let head = 0, tail = 0;
+    queue[tail++] = seed;
+    visited[seed] = 1;
+    while (head < tail) {
+      const index = queue[head++];
+      const x = index % width;
+      const y = (index / width) | 0;
+      if (x > 0) {
+        const n = index - 1;
+        if (binary[n] && !visited[n]) { visited[n] = 1; queue[tail++] = n; }
+      }
+      if (x + 1 < width) {
+        const n = index + 1;
+        if (binary[n] && !visited[n]) { visited[n] = 1; queue[tail++] = n; }
+      }
+      if (y > 0) {
+        const n = index - width;
+        if (binary[n] && !visited[n]) { visited[n] = 1; queue[tail++] = n; }
+      }
+      if (y + 1 < height) {
+        const n = index + width;
+        if (binary[n] && !visited[n]) { visited[n] = 1; queue[tail++] = n; }
+      }
+    }
+
+    const component = document.createElement("canvas");
+    component.width = width;
+    component.height = height;
+    const componentCtx = component.getContext("2d");
+    const imageData = componentCtx.createImageData(width, height);
+    for (let i = 0; i < count; i++) {
+      if (visited[i]) {
+        const offset = i * 4;
+        imageData.data[offset] = 255;
+        imageData.data[offset + 1] = 255;
+        imageData.data[offset + 2] = 255;
+        imageData.data[offset + 3] = 255;
+      }
+    }
+    componentCtx.putImageData(imageData, 0, 0);
+    return component;
+  }
+
   async function smartSelectAt(point) {
     if (!photo) return;
     try {
-      const model = await getSegmenter();
-      if (!smartStrokes.length) {
-        model.setImage(photo);
-      }
-      smartStrokes.push({
-        brushMode: 1,
-        point: [{ x: point.x / canvas.width, y: point.y / canvas.height }],
-        isCompleted: true
-      });
-      const result = model.segment(smartStrokes);
-      const values = result.getAsFloat32Array();
-      const maskWidth = result.width, maskHeight = result.height;
-      if (!maskWidth || !maskHeight || values.length !== maskWidth * maskHeight) {
-        result.close();
-        throw new Error("Unexpected segmentation mask dimensions");
-      }
-      const temp = document.createElement("canvas");
-      temp.width = maskWidth; temp.height = maskHeight;
-      const tempCtx = temp.getContext("2d");
-      const pixels = tempCtx.createImageData(maskWidth, maskHeight);
-      for (let i = 0; i < values.length; i++) {
-        const alpha = Math.max(0, Math.min(255, Math.round(values[i] * 255)));
-        pixels.data[i * 4] = 255;
-        pixels.data[i * 4 + 1] = 255;
-        pixels.data[i * 4 + 2] = 255;
-        pixels.data[i * 4 + 3] = alpha >= 90 ? alpha : 0;
-      }
-      tempCtx.putImageData(pixels, 0, 0);
-      maskCtx.clearRect(0, 0, mask.width, mask.height);
-      maskCtx.drawImage(temp, 0, 0, mask.width, mask.height);
-      result.close();
+      const labels = await getWallLabels();
+      const component = connectedWallAt(point, labels);
+      maskCtx.globalCompositeOperation = "lighter";
+      maskCtx.drawImage(component, 0, 0, mask.width, mask.height);
+      maskCtx.globalCompositeOperation = "source-over";
       previewDirty = true;
       render();
-      setStatus("Smart selection ready · tap another point to refine, or use Erase to correct");
+      setStatus("Wall selected · tap another wall to add it, or use Erase to refine");
     } catch (error) {
-      console.error("USHA PAINTS smart selection failed:", error);
-      setStatus("Smart selection could not start. Use the brush instead, or check your internet connection.");
+      console.error("USHA PAINTS wall detection failed:", error);
+      setStatus(error && error.message ? error.message : "Wall detection could not start. Use Brush to mark the wall manually.");
       activeTool = "paint";
       document.querySelectorAll(".visualiser-tool").forEach(item => item.classList.toggle("active", item.dataset.tool === "paint"));
     }
@@ -133,7 +206,7 @@ if ("serviceWorker" in navigator) {
     updateHistoryButtons();
   }
   function restoreMask(imageData) {
-    smartStrokes = [];
+    
     maskCtx.clearRect(0, 0, mask.width, mask.height);
     maskCtx.putImageData(imageData, 0, 0);
     previewDirty = true;
@@ -152,7 +225,7 @@ if ("serviceWorker" in navigator) {
     empty.hidden = true;
     download.disabled = false;
     saveVariation.disabled = false;
-    undoStack = []; redoStack = []; variations = []; smartStrokes = [];
+    undoStack = []; redoStack = []; variations = []; wallLabels = null; 
     variationList.replaceChildren();
     compare.value = 100;
     updateCompare();
@@ -288,7 +361,7 @@ if ("serviceWorker" in navigator) {
     if(!photo)return;
     saveHistory();
     maskCtx.clearRect(0,0,mask.width,mask.height);
-    smartStrokes = [];
+    
     previewDirty=false; render();
   });
   document.getElementById("visualiser-reset").addEventListener("click", () => {
@@ -297,7 +370,7 @@ if ("serviceWorker" in navigator) {
     activeColour="#F2E8D5";
     document.querySelectorAll(".shade-choice").forEach(b=>b.classList.toggle("selected",b.dataset.colour===activeColour));
     opacity.value=65; opacityValue.textContent="65%";
-    undoStack=[]; redoStack=[]; variations=[]; smartStrokes=[]; variationList.replaceChildren();
+    undoStack=[]; redoStack=[]; variations=[];  variationList.replaceChildren();
     previewDirty=false; render(); updateHistoryButtons();
   });
   download.addEventListener("click", async () => {
