@@ -22,3 +22,109 @@ if ("serviceWorker" in navigator) {
     });
   });
 }
+
+
+/* USHA PAINTS browser-only paint visualiser */
+(() => {
+  const fileInput = document.getElementById("visualiser-upload");
+  const canvas = document.getElementById("visualiser-canvas");
+  if (!fileInput || !canvas) return;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const mask = document.createElement("canvas");
+  const maskCtx = mask.getContext("2d");
+  const empty = document.getElementById("visualiser-empty");
+  const status = document.getElementById("visualiser-status");
+  const brush = document.getElementById("visualiser-brush");
+  const brushValue = document.getElementById("visualiser-brush-value");
+  const opacity = document.getElementById("visualiser-opacity");
+  const opacityValue = document.getElementById("visualiser-opacity-value");
+  const download = document.getElementById("visualiser-download");
+  let photo = null, activeTool = "paint", activeColour = "#F2E8D5";
+  let drawing = false, previewDirty = false;
+  const maxDimension = 1800;
+
+  function setStatus(message) { status.textContent = message; }
+  function fitPhoto(image) {
+    const scale = Math.min(1, maxDimension / Math.max(image.naturalWidth, image.naturalHeight));
+    canvas.width = Math.round(image.naturalWidth * scale);
+    canvas.height = Math.round(image.naturalHeight * scale);
+    mask.width = canvas.width;
+    mask.height = canvas.height;
+    ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+    maskCtx.clearRect(0, 0, mask.width, mask.height);
+    canvas.style.display = "block";
+    empty.hidden = true;
+    download.disabled = false;
+    previewDirty = false;
+    setStatus("Photo ready · mark the wall area");
+  }
+  function loadFile(file) {
+    if (!file) return;
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) { setStatus("Please choose a JPG, PNG or WEBP image"); return; }
+    if (file.size > 12 * 1024 * 1024) { setStatus("Please choose an image smaller than 12 MB"); return; }
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.onload = () => { photo = image; fitPhoto(image); URL.revokeObjectURL(url); };
+    image.onerror = () => { URL.revokeObjectURL(url); setStatus("This image could not be opened"); };
+    image.src = url;
+  }
+  function pointFromEvent(event) {
+    const rect = canvas.getBoundingClientRect();
+    return { x: (event.clientX - rect.left) * canvas.width / rect.width, y: (event.clientY - rect.top) * canvas.height / rect.height };
+  }
+  function stroke(event) {
+    if (!photo) return;
+    const p = pointFromEvent(event);
+    maskCtx.globalCompositeOperation = activeTool === "erase" ? "destination-out" : "source-over";
+    maskCtx.fillStyle = "#fff";
+    maskCtx.strokeStyle = "#fff";
+    maskCtx.lineWidth = Number(brush.value) * canvas.width / canvas.getBoundingClientRect().width;
+    maskCtx.lineCap = "round";
+    maskCtx.lineJoin = "round";
+    if (event.type === "pointerdown") {
+      maskCtx.beginPath(); maskCtx.moveTo(p.x, p.y); maskCtx.lineTo(p.x + .01, p.y + .01); maskCtx.stroke();
+    } else {
+      maskCtx.lineTo(p.x, p.y); maskCtx.stroke();
+    }
+    previewDirty = true;
+    render();
+  }
+  function render() {
+    if (!photo) return;
+    ctx.drawImage(photo, 0, 0, canvas.width, canvas.height);
+    const selected = maskCtx.getImageData(0, 0, mask.width, mask.height);
+    const original = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    const colour = [parseInt(activeColour.slice(1,3),16),parseInt(activeColour.slice(3,5),16),parseInt(activeColour.slice(5,7),16)];
+    const strength = Number(opacity.value) / 100;
+    for (let i=0;i<selected.data.length;i+=4) {
+      const coverage = selected.data[i+3] / 255 * strength;
+      if (!coverage) continue;
+      const lum = (original.data[i]*.299 + original.data[i+1]*.587 + original.data[i+2]*.114) / 255;
+      const shadeFactor = .48 + lum * .68;
+      for (let channel=0;channel<3;channel++) {
+        const tinted = colour[channel] * shadeFactor;
+        original.data[i+channel] = original.data[i+channel] * (1-coverage) + tinted * coverage;
+      }
+    }
+    ctx.putImageData(original,0,0);
+    setStatus(previewDirty ? "Preview updated · adjust your selection or shade" : "Photo ready · mark the wall area");
+  }
+  fileInput.addEventListener("change", e => loadFile(e.target.files[0]));
+  canvas.addEventListener("pointerdown", e => { if (!photo) return; drawing=true; canvas.setPointerCapture(e.pointerId); maskCtx.beginPath(); const p=pointFromEvent(e); maskCtx.moveTo(p.x,p.y); stroke(e); });
+  canvas.addEventListener("pointermove", e => { if (drawing) stroke(e); });
+  ["pointerup","pointercancel","lostpointercapture"].forEach(type => canvas.addEventListener(type, () => { drawing=false; }));
+  document.querySelectorAll(".visualiser-tool").forEach(button => button.addEventListener("click", () => {
+    activeTool=button.dataset.tool;
+    document.querySelectorAll(".visualiser-tool").forEach(item => item.classList.toggle("active",item===button));
+  }));
+  document.querySelectorAll(".shade-choice").forEach(button => button.addEventListener("click", () => {
+    activeColour=button.dataset.colour;
+    document.querySelectorAll(".shade-choice").forEach(item => item.classList.toggle("selected",item===button));
+    if (photo) render();
+  }));
+  brush.addEventListener("input", () => { brushValue.value=brush.value; brushValue.textContent=brush.value; });
+  opacity.addEventListener("input", () => { opacityValue.value=opacity.value+"%"; opacityValue.textContent=opacity.value+"%"; if(photo) render(); });
+  document.getElementById("visualiser-clear").addEventListener("click", () => { if(!photo)return; maskCtx.clearRect(0,0,mask.width,mask.height); previewDirty=false; render(); });
+  document.getElementById("visualiser-reset").addEventListener("click", () => { if(!photo)return; maskCtx.clearRect(0,0,mask.width,mask.height); activeColour="#F2E8D5"; document.querySelectorAll(".shade-choice").forEach(b=>b.classList.toggle("selected",b.dataset.colour===activeColour)); opacity.value=65; opacityValue.textContent="65%"; previewDirty=false; render(); });
+  download.addEventListener("click", () => { if(!photo)return; const link=document.createElement("a"); link.download="usha-paints-room-preview.png"; link.href=canvas.toDataURL("image/png"); link.click(); });
+})();
