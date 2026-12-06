@@ -126,5 +126,33 @@ if ("serviceWorker" in navigator) {
   opacity.addEventListener("input", () => { opacityValue.value=opacity.value+"%"; opacityValue.textContent=opacity.value+"%"; if(photo) render(); });
   document.getElementById("visualiser-clear").addEventListener("click", () => { if(!photo)return; maskCtx.clearRect(0,0,mask.width,mask.height); previewDirty=false; render(); });
   document.getElementById("visualiser-reset").addEventListener("click", () => { if(!photo)return; maskCtx.clearRect(0,0,mask.width,mask.height); activeColour="#F2E8D5"; document.querySelectorAll(".shade-choice").forEach(b=>b.classList.toggle("selected",b.dataset.colour===activeColour)); opacity.value=65; opacityValue.textContent="65%"; previewDirty=false; render(); });
-  download.addEventListener("click", () => { if(!photo)return; const link=document.createElement("a"); link.download="usha-paints-room-preview.png"; link.href=canvas.toDataURL("image/png"); link.click(); });
+  download.addEventListener("click", () => {
+    if (!photo) return;
+    const dataUrl = canvas.toDataURL("image/png");
+    const filename = "usha-paints-room-preview.png";
+    // iOS Safari/PWA: use the native share sheet so the user can Save Image or Save to Files.
+    try {
+      const base64 = dataUrl.split(",")[1];
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      const file = new File([bytes], filename, { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] }) && navigator.share) {
+        navigator.share({ files: [file], title: "USHA PAINTS room preview" }).catch(error => {
+          if (error.name !== "AbortError") setStatus("Sharing was unavailable. Opening the preview so you can save it.");
+          if (error.name !== "AbortError") window.open(dataUrl, "_blank");
+        });
+        return;
+      }
+    } catch (_) { /* Continue to the browser fallback below. */ }
+    // Fallback: open the image; on iPhone, long-press it and choose Save to Photos.
+    const opened = window.open(dataUrl, "_blank");
+    if (!opened) {
+      const link = document.createElement("a");
+      link.href = dataUrl;
+      link.download = filename;
+      link.click();
+      setStatus("If no file appears, open the preview and use Share to save it.");
+    }
+  });
 })();
