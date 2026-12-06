@@ -293,6 +293,22 @@
             <label class="opacity-label" for="visualiser-opacity">Colour strength <output id="visualiser-opacity-value">65%</output></label>
             <input id="visualiser-opacity" type="range" min="20" max="90" value="65">
           </div>
+          <div class="visualiser-control-group">
+            <span class="visualiser-label">3. Compare and manage</span>
+            <p>Move the slider to reveal the original photo and compare your colour preview.</p>
+            <label class="opacity-label" for="visualiser-compare">Original photo <output id="visualiser-compare-value">100%</output></label>
+            <input id="visualiser-compare" type="range" min="0" max="100" value="100">
+            <div class="visualiser-history-actions">
+              <button type="button" class="visualiser-tool" id="visualiser-undo" disabled>↶ Undo</button>
+              <button type="button" class="visualiser-tool" id="visualiser-redo" disabled>↷ Redo</button>
+            </div>
+          </div>
+          <div class="visualiser-control-group">
+            <span class="visualiser-label">Save colour variations</span>
+            <p>Save up to four versions of your current selection and shade to compare them later.</p>
+            <button type="button" class="visualiser-tool" id="visualiser-save-variation" disabled>＋ Save this variation</button>
+            <div id="visualiser-variations" class="visualiser-variations" aria-live="polite"></div>
+          </div>
           <div class="visualiser-actions"><button type="button" class="button button-red" id="visualiser-download" disabled>Download preview ↓</button><button type="button" class="visualiser-text-button" id="visualiser-reset">Reset photo</button></div>
         </div>
         <div class="visualiser-preview-wrap">
