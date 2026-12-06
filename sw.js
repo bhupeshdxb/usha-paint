@@ -1,4 +1,4 @@
-const CACHE_NAME = "usha-paints-v10";
+const CACHE_NAME = "usha-paints-v11";
 const APP_SHELL = [
   "/",
   "/index.html",
