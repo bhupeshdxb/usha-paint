@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=visualiser-fix-1">
+  <link rel="stylesheet" href="styles.css?v=smart-select-1">
 </head>
 <body>
   <div class="topline"><span>Established 1981</span><span class="topline-dot"></span><span>Colours that inspire. Quality that lasts.</span><a href="#contact">Connect with us <span aria-hidden="true">↗</span></a></div>
@@ -268,8 +268,8 @@
           <input id="visualiser-upload" type="file" accept="image/jpeg,image/png,image/webp" hidden>
           <div class="visualiser-control-group">
             <span class="visualiser-label">1. Mark the surface</span>
-            <p>Use the brush to paint over the wall area. Choose erase to correct the selection.</p>
-            <div class="visualiser-tools"><button type="button" class="visualiser-tool active" data-tool="paint">Brush</button><button type="button" class="visualiser-tool" data-tool="erase">Erase</button></div>
+            <p>Tap Smart select, then tap inside the wall. Use Brush or Erase to refine the result.</p>
+            <div class="visualiser-tools"><button type="button" class="visualiser-tool active" data-tool="paint">Brush</button><button type="button" class="visualiser-tool" data-tool="erase">Erase</button><button type="button" class="visualiser-tool" data-tool="smart">Smart select</button></div>
             <label class="brush-size-label" for="visualiser-brush">Brush size <output id="visualiser-brush-value">36</output> px</label>
             <input id="visualiser-brush" type="range" min="8" max="100" value="36">
             <button type="button" class="visualiser-text-button" id="visualiser-clear">Clear marked area</button>
@@ -317,7 +317,7 @@
             <canvas id="visualiser-canvas" aria-label="Room photo preview. Mark the wall with your pointer or finger."></canvas>
             <div class="visualiser-empty" id="visualiser-empty"><span>＋</span><strong>Your photo will appear here</strong><small>Choose a clear, well-lit photo with the wall visible</small></div>
           </div>
-          <div class="visualiser-hint"><span>Tip</span> Mark the wall with short strokes. Zoom in on your photo before marking for more precise edges.</div>
+          <div class="visualiser-hint"><span>Tip</span> Tap Smart select and then tap inside the wall. If needed, use Brush or Erase to refine the detected boundary.</div>
         </div>
       </div>
       <p class="visualiser-disclaimer">This is an illustrative colour preview, not an exact shade match. Screen settings, lighting, surface texture and the final paint system can change the appearance. Confirm the shade with a physical shade card and USHA PAINTS before painting.</p>
