@@ -23,7 +23,7 @@
     <a class="brand" href="#home" aria-label="USHA PAINTS home"><img src="assets/usha-logo.jpg" alt="USHA PAINTS logo"></a>
     <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
     <nav class="main-nav" aria-label="Main navigation">
-      <a class="active" href="#home">Home</a><a href="#about">Our story</a><a href="#products">Products</a><a href="#knowledge">Paint knowledge</a><a href="#colours">Colour world</a><a href="#projects">Projects</a><a href="#testimonials">Testimonials</a><a href="#contact">Contact</a>
+      <a class="active" href="#home">Home</a><a href="#about">Our story</a><a href="#products">Products</a><a href="#knowledge">Paint knowledge</a><a href="#colours">Colour world</a><a href="#visualiser">Visualiser</a><a href="#projects">Projects</a><a href="#testimonials">Testimonials</a><a href="#contact">Contact</a>
     </nav>
     <a class="header-cta" href="#contact">Enquire now <span>↗</span></a>
   </header>
@@ -257,6 +257,54 @@
       <div class="colour-image"><img src="assets/colour-shades-1.jpg" alt="Colour shade cards from USHA PAINTS presentation"></div>
       <div class="colour-copy"><div class="section-kicker light">04 / A world of possibilities</div><h2>There’s a shade<br>for <em>every story.</em></h2><p>Our in-house colour tinting facility can supply more than 16,000 shades from Colour Cosmos, helping bring a wide range of colour ideas to life.</p><a class="button button-light" href="#contact">Explore colour options <span>↗</span></a><div class="colour-count"><strong>16,000<span>+</span></strong><small>shades available through<br>our tinting facility</small></div></div>
       <div class="colour-swatch swatch-one"></div><div class="colour-swatch swatch-two"></div><div class="colour-swatch swatch-three"></div>
+    </section>
+
+    <section class="visualiser-section section-pad" id="visualiser">
+      <div class="section-kicker">05 / Preview your colour</div>
+      <div class="section-heading visualiser-heading"><div><h2>See a new shade<br><em>in your space.</em></h2></div><p>Upload a photo of your room, mark the wall or surface, and try a colour. Your photo stays in this browser and is not uploaded to USHA PAINTS.</p></div>
+      <div class="visualiser-workspace">
+        <div class="visualiser-controls">
+          <label class="visualiser-upload" for="visualiser-upload"><span class="upload-symbol">↑</span><strong>Upload your room photo</strong><small>JPG, PNG or WEBP · up to 12 MB</small></label>
+          <input id="visualiser-upload" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          <div class="visualiser-control-group">
+            <span class="visualiser-label">1. Mark the surface</span>
+            <p>Use the brush to paint over the wall area. Choose erase to correct the selection.</p>
+            <div class="visualiser-tools"><button type="button" class="visualiser-tool active" data-tool="paint">Brush</button><button type="button" class="visualiser-tool" data-tool="erase">Erase</button></div>
+            <label class="brush-size-label" for="visualiser-brush">Brush size <output id="visualiser-brush-value">36</output> px</label>
+            <input id="visualiser-brush" type="range" min="8" max="100" value="36">
+            <button type="button" class="visualiser-text-button" id="visualiser-clear">Clear marked area</button>
+          </div>
+          <div class="visualiser-control-group">
+            <span class="visualiser-label">2. Choose a preview shade</span>
+            <div class="visualiser-palette" id="visualiser-palette" aria-label="Sample preview shades">
+              <button type="button" class="shade-choice selected" data-colour="#F2E8D5" aria-label="Warm ivory" title="Warm ivory"><i style="--shade:#F2E8D5"></i><span>Warm ivory</span></button>
+              <button type="button" class="shade-choice" data-colour="#D9D0BE" aria-label="Soft beige" title="Soft beige"><i style="--shade:#D9D0BE"></i><span>Soft beige</span></button>
+              <button type="button" class="shade-choice" data-colour="#C7D2C5" aria-label="Sage mist" title="Sage mist"><i style="--shade:#C7D2C5"></i><span>Sage mist</span></button>
+              <button type="button" class="shade-choice" data-colour="#C8D7DF" aria-label="Sky wash" title="Sky wash"><i style="--shade:#C8D7DF"></i><span>Sky wash</span></button>
+              <button type="button" class="shade-choice" data-colour="#D8B9A9" aria-label="Dusty rose" title="Dusty rose"><i style="--shade:#D8B9A9"></i><span>Dusty rose</span></button>
+              <button type="button" class="shade-choice" data-colour="#B9A9C7" aria-label="Lilac grey" title="Lilac grey"><i style="--shade:#B9A9C7"></i><span>Lilac grey</span></button>
+              <button type="button" class="shade-choice" data-colour="#E6C77D" aria-label="Soft ochre" title="Soft ochre"><i style="--shade:#E6C77D"></i><span>Soft ochre</span></button>
+              <button type="button" class="shade-choice" data-colour="#AAB8A2" aria-label="Olive leaf" title="Olive leaf"><i style="--shade:#AAB8A2"></i><span>Olive leaf</span></button>
+              <button type="button" class="shade-choice" data-colour="#B9C2CC" aria-label="Silver cloud" title="Silver cloud"><i style="--shade:#B9C2CC"></i><span>Silver cloud</span></button>
+              <button type="button" class="shade-choice" data-colour="#D7B7A0" aria-label="Terracotta tint" title="Terracotta tint"><i style="--shade:#D7B7A0"></i><span>Terracotta tint</span></button>
+              <button type="button" class="shade-choice" data-colour="#A8B8C8" aria-label="Blue stone" title="Blue stone"><i style="--shade:#A8B8C8"></i><span>Blue stone</span></button>
+              <button type="button" class="shade-choice" data-colour="#E5DCCB" aria-label="Linen white" title="Linen white"><i style="--shade:#E5DCCB"></i><span>Linen white</span></button>
+            </div>
+            <label class="opacity-label" for="visualiser-opacity">Colour strength <output id="visualiser-opacity-value">65%</output></label>
+            <input id="visualiser-opacity" type="range" min="20" max="90" value="65">
+          </div>
+          <div class="visualiser-actions"><button type="button" class="button button-red" id="visualiser-download" disabled>Download preview ↓</button><button type="button" class="visualiser-text-button" id="visualiser-reset">Reset photo</button></div>
+        </div>
+        <div class="visualiser-preview-wrap">
+          <div class="visualiser-preview-top"><strong>Your room preview</strong><span id="visualiser-status" role="status">Upload a photo to begin</span></div>
+          <div class="visualiser-canvas-wrap" id="visualiser-canvas-wrap">
+            <canvas id="visualiser-canvas" aria-label="Room photo preview. Mark the wall with your pointer or finger."></canvas>
+            <div class="visualiser-empty" id="visualiser-empty"><span>＋</span><strong>Your photo will appear here</strong><small>Choose a clear, well-lit photo with the wall visible</small></div>
+          </div>
+          <div class="visualiser-hint"><span>Tip</span> Mark the wall with short strokes. Zoom in on your photo before marking for more precise edges.</div>
+        </div>
+      </div>
+      <p class="visualiser-disclaimer">This is an illustrative colour preview, not an exact shade match. Screen settings, lighting, surface texture and the final paint system can change the appearance. Confirm the shade with a physical shade card and USHA PAINTS before painting.</p>
     </section>
 
     <section class="projects section-pad" id="projects">
