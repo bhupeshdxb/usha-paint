@@ -51,6 +51,73 @@ if ("serviceWorker" in navigator) {
   let photo = null, activeTool = "paint", activeColour = "#F2E8D5";
   let drawing = false, previewDirty = false;
   let undoStack = [], redoStack = [], variations = [];
+  let segmenter = null, segmenterPromise = null, smartStrokes = [];
+  const smartModelUrl = "https://huggingface.co/litert-community/MediaPipe-InteractiveSegmenter-MagicTouch/resolve/main/interactive_segmentation.task";
+  async function getSegmenter() {
+    if (segmenter) return segmenter;
+    if (!segmenterPromise) {
+      segmenterPromise = (async () => {
+        setStatus("Loading smart selection · first use downloads the on-device model…");
+        const visionTasks = await import("https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/vision_bundle.mjs");
+        const vision = await visionTasks.FilesetResolver.forVisionTasks(
+          "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.21/wasm"
+        );
+        const instance = await visionTasks.InteractiveSegmenter.createFromOptions(vision, {
+          baseOptions: { modelAssetPath: smartModelUrl, delegate: "CPU" }
+        });
+        return instance;
+      })().catch(error => {
+        segmenterPromise = null;
+        throw error;
+      });
+    }
+    segmenter = await segmenterPromise;
+    return segmenter;
+  }
+  async function smartSelectAt(point) {
+    if (!photo) return;
+    try {
+      const model = await getSegmenter();
+      if (!smartStrokes.length) {
+        model.setImage(photo);
+      }
+      smartStrokes.push({
+        brushMode: 1,
+        point: [{ x: point.x / canvas.width, y: point.y / canvas.height }],
+        isCompleted: true
+      });
+      const result = model.segment(smartStrokes);
+      const values = result.getAsFloat32Array();
+      const maskWidth = result.width, maskHeight = result.height;
+      if (!maskWidth || !maskHeight || values.length !== maskWidth * maskHeight) {
+        result.close();
+        throw new Error("Unexpected segmentation mask dimensions");
+      }
+      const temp = document.createElement("canvas");
+      temp.width = maskWidth; temp.height = maskHeight;
+      const tempCtx = temp.getContext("2d");
+      const pixels = tempCtx.createImageData(maskWidth, maskHeight);
+      for (let i = 0; i < values.length; i++) {
+        const alpha = Math.max(0, Math.min(255, Math.round(values[i] * 255)));
+        pixels.data[i * 4] = 255;
+        pixels.data[i * 4 + 1] = 255;
+        pixels.data[i * 4 + 2] = 255;
+        pixels.data[i * 4 + 3] = alpha >= 90 ? alpha : 0;
+      }
+      tempCtx.putImageData(pixels, 0, 0);
+      maskCtx.clearRect(0, 0, mask.width, mask.height);
+      maskCtx.drawImage(temp, 0, 0, mask.width, mask.height);
+      result.close();
+      previewDirty = true;
+      render();
+      setStatus("Smart selection ready · tap another point to refine, or use Erase to correct");
+    } catch (error) {
+      console.error("USHA PAINTS smart selection failed:", error);
+      setStatus("Smart selection could not start. Use the brush instead, or check your internet connection.");
+      activeTool = "paint";
+      document.querySelectorAll(".visualiser-tool").forEach(item => item.classList.toggle("active", item.dataset.tool === "paint"));
+    }
+  }
   const maxDimension = 1800;
   const historyLimit = 20;
 
@@ -84,7 +151,7 @@ if ("serviceWorker" in navigator) {
     empty.hidden = true;
     download.disabled = false;
     saveVariation.disabled = false;
-    undoStack = []; redoStack = []; variations = [];
+    undoStack = []; redoStack = []; variations = []; smartStrokes = [];
     variationList.replaceChildren();
     compare.value = 100;
     updateCompare();
@@ -177,11 +244,17 @@ if ("serviceWorker" in navigator) {
   fileInput.addEventListener("change", e => loadFile(e.target.files[0]));
   canvas.addEventListener("pointerdown", e => {
     if (!photo) return;
+    const p = pointFromEvent(e);
+    if (activeTool === "smart") {
+      e.preventDefault();
+      saveHistory();
+      smartSelectAt(p);
+      return;
+    }
     drawing = true;
     saveHistory();
     canvas.setPointerCapture(e.pointerId);
     maskCtx.beginPath();
-    const p = pointFromEvent(e);
     maskCtx.moveTo(p.x,p.y);
     stroke(e);
   });
@@ -222,7 +295,7 @@ if ("serviceWorker" in navigator) {
     activeColour="#F2E8D5";
     document.querySelectorAll(".shade-choice").forEach(b=>b.classList.toggle("selected",b.dataset.colour===activeColour));
     opacity.value=65; opacityValue.textContent="65%";
-    undoStack=[]; redoStack=[]; variations=[]; variationList.replaceChildren();
+    undoStack=[]; redoStack=[]; variations=[]; smartStrokes=[]; variationList.replaceChildren();
     previewDirty=false; render(); updateHistoryButtons();
   });
   download.addEventListener("click", async () => {
