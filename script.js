@@ -14,7 +14,6 @@ if (toggle && nav) {
 }
 document.getElementById('year').textContent = new Date().getFullYear();
 
-// Register the PWA service worker on secure origins (HTTPS or localhost).
 if ("serviceWorker" in navigator) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch((error) => {
@@ -22,7 +21,6 @@ if ("serviceWorker" in navigator) {
     });
   });
 }
-
 
 /* USHA PAINTS browser-only paint visualiser */
 (() => {
@@ -32,6 +30,11 @@ if ("serviceWorker" in navigator) {
   const ctx = canvas.getContext("2d", { willReadFrequently: true });
   const mask = document.createElement("canvas");
   const maskCtx = mask.getContext("2d");
+  const beforeCanvas = document.createElement("canvas");
+  beforeCanvas.id = "visualiser-before-canvas";
+  beforeCanvas.setAttribute("aria-hidden", "true");
+  canvas.parentNode.insertBefore(beforeCanvas, canvas);
+  const beforeCtx = beforeCanvas.getContext("2d");
   const empty = document.getElementById("visualiser-empty");
   const status = document.getElementById("visualiser-status");
   const brush = document.getElementById("visualiser-brush");
@@ -39,22 +42,53 @@ if ("serviceWorker" in navigator) {
   const opacity = document.getElementById("visualiser-opacity");
   const opacityValue = document.getElementById("visualiser-opacity-value");
   const download = document.getElementById("visualiser-download");
+  const compare = document.getElementById("visualiser-compare");
+  const compareValue = document.getElementById("visualiser-compare-value");
+  const undoButton = document.getElementById("visualiser-undo");
+  const redoButton = document.getElementById("visualiser-redo");
+  const saveVariation = document.getElementById("visualiser-save-variation");
+  const variationList = document.getElementById("visualiser-variations");
   let photo = null, activeTool = "paint", activeColour = "#F2E8D5";
   let drawing = false, previewDirty = false;
+  let undoStack = [], redoStack = [], variations = [];
   const maxDimension = 1800;
+  const historyLimit = 20;
 
   function setStatus(message) { status.textContent = message; }
+  function updateHistoryButtons() {
+    undoButton.disabled = !photo || undoStack.length === 0;
+    redoButton.disabled = !photo || redoStack.length === 0;
+  }
+  function saveHistory() {
+    undoStack.push(maskCtx.getImageData(0, 0, mask.width, mask.height));
+    if (undoStack.length > historyLimit) undoStack.shift();
+    redoStack = [];
+    updateHistoryButtons();
+  }
+  function restoreMask(imageData) {
+    maskCtx.clearRect(0, 0, mask.width, mask.height);
+    maskCtx.putImageData(imageData, 0, 0);
+    previewDirty = true;
+    render();
+    updateHistoryButtons();
+  }
   function fitPhoto(image) {
     const scale = Math.min(1, maxDimension / Math.max(image.naturalWidth, image.naturalHeight));
-    canvas.width = Math.round(image.naturalWidth * scale);
-    canvas.height = Math.round(image.naturalHeight * scale);
-    mask.width = canvas.width;
-    mask.height = canvas.height;
+    canvas.width = beforeCanvas.width = mask.width = Math.round(image.naturalWidth * scale);
+    canvas.height = beforeCanvas.height = mask.height = Math.round(image.naturalHeight * scale);
     ctx.drawImage(image, 0, 0, canvas.width, canvas.height);
+    beforeCtx.drawImage(image, 0, 0, beforeCanvas.width, beforeCanvas.height);
     maskCtx.clearRect(0, 0, mask.width, mask.height);
     canvas.style.display = "block";
+    beforeCanvas.style.display = "block";
     empty.hidden = true;
     download.disabled = false;
+    saveVariation.disabled = false;
+    undoStack = []; redoStack = []; variations = [];
+    variationList.replaceChildren();
+    compare.value = 100;
+    updateCompare();
+    updateHistoryButtons();
     previewDirty = false;
     setStatus("Photo ready · mark the wall area");
   }
@@ -107,10 +141,49 @@ if ("serviceWorker" in navigator) {
       }
     }
     ctx.putImageData(original,0,0);
+    updateCompare();
     setStatus(previewDirty ? "Preview updated · adjust your selection or shade" : "Photo ready · mark the wall area");
   }
+  function updateCompare() {
+    if (!photo) return;
+    const reveal = Number(compare.value);
+    canvas.style.clipPath = `inset(0 ${100 - reveal}% 0 0)`;
+    compareValue.textContent = reveal + "%";
+  }
+  function saveCurrentVariation() {
+    if (!photo) return;
+    if (variations.length >= 4) {
+      setStatus("You can save up to four variations. Remove one to save another.");
+      return;
+    }
+    const name = "Variation " + (variations.length + 1);
+    variations.push({ name, mask: maskCtx.getImageData(0,0,mask.width,mask.height), colour: activeColour, opacity: opacity.value });
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "visualiser-variation";
+    button.textContent = name + " · " + (document.querySelector(`.shade-choice[data-colour="${activeColour}"] span`)?.textContent || activeColour);
+    button.addEventListener("click", () => {
+      restoreMask(variations[variations.findIndex(v => v.name === name)].mask);
+      activeColour = variations.find(v => v.name === name).colour;
+      opacity.value = variations.find(v => v.name === name).opacity;
+      opacityValue.textContent = opacity.value + "%";
+      document.querySelectorAll(".shade-choice").forEach(b => b.classList.toggle("selected", b.dataset.colour === activeColour));
+      setStatus(name + " restored");
+    });
+    variationList.appendChild(button);
+    setStatus(name + " saved. Change the shade and save another version.");
+  }
   fileInput.addEventListener("change", e => loadFile(e.target.files[0]));
-  canvas.addEventListener("pointerdown", e => { if (!photo) return; drawing=true; canvas.setPointerCapture(e.pointerId); maskCtx.beginPath(); const p=pointFromEvent(e); maskCtx.moveTo(p.x,p.y); stroke(e); });
+  canvas.addEventListener("pointerdown", e => {
+    if (!photo) return;
+    drawing = true;
+    saveHistory();
+    canvas.setPointerCapture(e.pointerId);
+    maskCtx.beginPath();
+    const p = pointFromEvent(e);
+    maskCtx.moveTo(p.x,p.y);
+    stroke(e);
+  });
   canvas.addEventListener("pointermove", e => { if (drawing) stroke(e); });
   ["pointerup","pointercancel","lostpointercapture"].forEach(type => canvas.addEventListener(type, () => { drawing=false; }));
   document.querySelectorAll(".visualiser-tool").forEach(button => button.addEventListener("click", () => {
@@ -124,8 +197,33 @@ if ("serviceWorker" in navigator) {
   }));
   brush.addEventListener("input", () => { brushValue.value=brush.value; brushValue.textContent=brush.value; });
   opacity.addEventListener("input", () => { opacityValue.value=opacity.value+"%"; opacityValue.textContent=opacity.value+"%"; if(photo) render(); });
-  document.getElementById("visualiser-clear").addEventListener("click", () => { if(!photo)return; maskCtx.clearRect(0,0,mask.width,mask.height); previewDirty=false; render(); });
-  document.getElementById("visualiser-reset").addEventListener("click", () => { if(!photo)return; maskCtx.clearRect(0,0,mask.width,mask.height); activeColour="#F2E8D5"; document.querySelectorAll(".shade-choice").forEach(b=>b.classList.toggle("selected",b.dataset.colour===activeColour)); opacity.value=65; opacityValue.textContent="65%"; previewDirty=false; render(); });
+  compare.addEventListener("input", updateCompare);
+  undoButton.addEventListener("click", () => {
+    if (!undoStack.length) return;
+    redoStack.push(maskCtx.getImageData(0,0,mask.width,mask.height));
+    restoreMask(undoStack.pop());
+  });
+  redoButton.addEventListener("click", () => {
+    if (!redoStack.length) return;
+    undoStack.push(maskCtx.getImageData(0,0,mask.width,mask.height));
+    restoreMask(redoStack.pop());
+  });
+  saveVariation.addEventListener("click", saveCurrentVariation);
+  document.getElementById("visualiser-clear").addEventListener("click", () => {
+    if(!photo)return;
+    saveHistory();
+    maskCtx.clearRect(0,0,mask.width,mask.height);
+    previewDirty=false; render();
+  });
+  document.getElementById("visualiser-reset").addEventListener("click", () => {
+    if(!photo)return;
+    maskCtx.clearRect(0,0,mask.width,mask.height);
+    activeColour="#F2E8D5";
+    document.querySelectorAll(".shade-choice").forEach(b=>b.classList.toggle("selected",b.dataset.colour===activeColour));
+    opacity.value=65; opacityValue.textContent="65%";
+    undoStack=[]; redoStack=[]; variations=[]; variationList.replaceChildren();
+    previewDirty=false; render(); updateHistoryButtons();
+  });
   download.addEventListener("click", async () => {
     if (!photo) { setStatus("Upload a photo first."); return; }
     download.disabled = true;
@@ -136,11 +234,10 @@ if ("serviceWorker" in navigator) {
       if (navigator.share && (!navigator.canShare || navigator.canShare({ files: [file] }))) {
         try {
           await navigator.share({ files: [file], title: "USHA PAINTS room preview" });
-          setStatus("Preview shared. Choose Save Image or Save to Files in the iPhone share menu.");
+          setStatus("Preview shared. Choose Save Image or Save to Files in the share menu.");
           return;
         } catch (error) {
           if (error && error.name === "AbortError") { setStatus("Share cancelled. Tap Save / Share preview to try again."); return; }
-          // Fall through to an in-page image view if iOS rejects file sharing.
         }
       }
       const imageUrl = URL.createObjectURL(blob);
