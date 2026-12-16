@@ -1,4 +1,19 @@
 {
-  "updatedAt": null,
-  "articles": []
+  "updatedAt": "2026-12-16",
+  "articles": [
+    {
+      "date": "2026-12-14",
+      "category": "Industry",
+      "publisher": "The Pioneer",
+      "url": "https://dailypioneer.com/business/zydex-eyes-3x-growth-in-mp-unveils-silicate-paint",
+      "title": {
+        "en": "Zydex targets threefold growth in Madhya Pradesh, highlighting silicate mineral paint technology",
+        "gu": "ઝાયડેક્સનો મધ્યપ્રદેશમાં ત્રણ ગણો વિકાસ કરવાનો લક્ષ્યાંક; સિલિકેટ મિનરલ પેઇન્ટ ટેક્નોલોજી પર ભાર"
+      },
+      "summary": {
+        "en": "Zydex Paints is targeting threefold business expansion in Madhya Pradesh over the next two years after showcasing its Silicate Mineral Paint technology at SHOWCASE 2026 in Indore. The company says its regional plan includes strengthening its team and expanding relationships with architects, designers, dealers and applicators across Indore, the Malwa region, Jabalpur, Bhopal, Raipur and Bhilai over the next 18 months. The development highlights the growing role of specialised mineral-based coatings and professional specification networks in the paints industry.",
+        "gu": "ઇન્દોરમાં યોજાયેલા SHOWCASE 2026 કાર્યક્રમમાં પોતાની સિલિકેટ મિનરલ પેઇન્ટ ટેક્નોલોજી રજૂ કર્યા બાદ ઝાયડેક્સ પેઇન્ટ્સે આગામી બે વર્ષમાં મધ્યપ્રદેશમાં પોતાનો વ્યવસાય ત્રણ ગણો કરવાનો લક્ષ્યાંક જાહેર કર્યો છે. કંપનીના જણાવ્યા મુજબ, આગામી 18 મહિનામાં ઇન્દોર, માલવા વિસ્તાર, જબલપુર, ભોપાલ, રાયપુર અને ભિલાઈમાં પોતાની પ્રાદેશિક ટીમ મજબૂત કરવાની તેમજ આર્કિટેક્ટ્સ, ડિઝાઇનર્સ, ડીલર્સ અને એપ્લિકેટર્સ સાથેના સંબંધો વિસ્તારવાની યોજના છે. આ વિકાસ પેઇન્ટ ઉદ્યોગમાં વિશિષ્ટ મિનરલ આધારિત કોટિંગ્સ અને વ્યાવસાયિક નેટવર્કના વધતા મહત્ત્વને દર્શાવે છે."
+      }
+    }
+  ]
 }
