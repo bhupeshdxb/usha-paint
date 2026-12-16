@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Curated paint and coatings industry news from established publishers, with concise English and Gujarati summaries and links to original reporting.">
+  <meta name="theme-color" content="#f8f6f1">
+  <link rel="icon" href="/assets/app-icon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Gujarati:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=smart-select-2">
+  <link rel="stylesheet" href="news.css?v=1">
+  <title>Industry News | USHA PAINTS</title>
+</head>
+<body class="news-page">
+  <div class="topline"><span>Established 1981</span><span class="topline-dot"></span><span>Colours that inspire. Quality that lasts.</span><a href="index.html#contact">Connect with us <span aria-hidden="true">↗</span></a></div>
+  <header class="site-header">
+    <a class="brand" href="index.html#home" aria-label="USHA PAINTS home"><img src="assets/usha-logo.jpg" alt="USHA PAINTS logo"></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false"><span></span><span></span></button>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="index.html#home">Home</a><a href="index.html#about">Our story</a><a href="index.html#products">Products</a><a href="index.html#knowledge">Paint knowledge</a><a href="index.html#colours">Colour world</a><a href="index.html#visualiser">Visualiser</a><a class="active" href="news.html" aria-current="page">Industry news</a><a href="index.html#contact">Contact</a>
+    </nav>
+    <a class="header-cta" href="index.html#contact">Enquire now <span>↗</span></a>
+  </header>
+
+  <main class="news-main">
+    <section class="news-hero">
+      <div class="news-hero-copy">
+        <div class="eyebrow"><span class="eyebrow-line"></span> Industry updates, thoughtfully curated</div>
+        <h1>Industry <em>news.</em></h1>
+        <p class="news-lead">A concise view of developments across paints, coatings, materials and the wider industry — selected for customers, contractors and paint professionals.</p>
+        <div class="news-hero-meta"><span>ENGLISH</span><span class="news-meta-dot"></span><span>ગુજરાતી</span><span class="news-meta-dot"></span><span>Original publisher links</span></div>
+      </div>
+      <div class="news-hero-art" aria-hidden="true">
+        <div class="news-art-circle"></div><div class="news-art-panel"><span>PAINT</span><span>&</span><span>COATINGS</span></div>
+        <div class="news-art-caption">INDUSTRY<br>BRIEFING</div>
+      </div>
+    </section>
+
+    <section class="news-content" aria-labelledby="news-heading">
+      <div class="news-section-heading">
+        <div><span class="section-kicker">THE LATEST</span><h2 id="news-heading">Industry updates</h2></div>
+        <div class="news-language" role="group" aria-label="Choose summary language">
+          <button type="button" class="news-language-button active" data-language="en" aria-pressed="true">English</button>
+          <button type="button" class="news-language-button" data-language="gu" aria-pressed="false">ગુજરાતી</button>
+        </div>
+      </div>
+
+      <div class="news-toolbar">
+        <label class="news-filter-label" for="news-category">Browse by topic</label>
+        <select id="news-category" class="news-category-select">
+          <option value="all">All topics</option>
+          <option value="Paint technology">Paint technology</option>
+          <option value="Coatings">Coatings</option>
+          <option value="Raw materials">Raw materials</option>
+          <option value="Sustainability">Sustainability</option>
+          <option value="Construction">Construction & decoration</option>
+          <option value="Industry">Industry developments</option>
+        </select>
+        <span class="news-count" id="news-count" aria-live="polite"></span>
+      </div>
+
+      <div id="news-list" class="news-list" aria-live="polite">
+        <div class="news-loading"><span class="news-loader"></span>Loading industry updates…</div>
+      </div>
+      <noscript><p class="news-empty-note">Please enable JavaScript to view the curated news list.</p></noscript>
+    </section>
+
+    <section class="news-about">
+      <div class="news-about-mark">U</div>
+      <div><span class="section-kicker">OUR EDITORIAL APPROACH</span><h2>Curated here. Published elsewhere.</h2>
+        <p>USHA PAINTS curates relevant industry news from established publishers. Each item includes a brief introduction in English and Gujarati and a link to the original publication. The original reporting remains the property and responsibility of its respective publisher.</p>
+        <p class="news-about-gu" lang="gu">ઉષા પેઇન્ટ્સ વિશ્વસનીય પ્રકાશકો પાસેથી પેઇન્ટ અને કોટિંગ્સ ઉદ્યોગના ઉપયોગી સમાચારો પસંદ કરીને રજૂ કરે છે. દરેક સમાચાર સાથે અંગ્રેજી અને ગુજરાતી ભાષામાં ટૂંકી માહિતી તથા મૂળ પ્રકાશનનો લિંક આપવામાં આવે છે. મૂળ સમાચારનો હક અને જવાબદારી સંબંધિત પ્રકાશકની રહેશે.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="news-footer">
+    <a class="news-footer-brand" href="index.html#home"><img src="assets/usha-logo.jpg" alt="USHA PAINTS"></a>
+    <span>© <span id="news-year"></span> USHA PAINTS · Established 1981</span>
+    <a href="index.html">Back to website ↗</a>
+  </footer>
+  <script src="news.js?v=1" defer></script>
+</body>
+</html>
