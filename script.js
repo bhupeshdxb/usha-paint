@@ -1,5 +1,12 @@
 const toggle = document.querySelector('.menu-toggle');
 const nav = document.querySelector('.main-nav');
+if (nav && !nav.querySelector('a[href="news.html"]')) {
+  const newsLink = document.createElement('a');
+  newsLink.href = 'news.html';
+  newsLink.textContent = 'Industry news';
+  const contactLink = nav.querySelector('a[href="#contact"]');
+  nav.insertBefore(newsLink, contactLink || null);
+}
 if (toggle && nav) {
   toggle.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
