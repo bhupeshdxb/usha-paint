@@ -1,7 +1,11 @@
-const CACHE_NAME = "usha-paints-v15";
+const CACHE_NAME = "usha-paints-v16";
 const APP_SHELL = [
   "/",
   "/index.html",
+  "/news.html",
+  "/news.css",
+  "/news.js",
+  "/data/news.json",
   "/styles.css",
   "/script.js",
   "/manifest.webmanifest",
