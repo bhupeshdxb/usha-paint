@@ -3,3 +3,60 @@
 @media(min-width:700px){body{padding-bottom:35px}.app-header{padding:0 max(30px,calc((100vw - 760px)/2))}.screen{padding:28px 28px 45px}.home-hero{min-height:520px}.hero-copy{padding:55px 30px}.feature-tile{min-height:160px;padding:20px}.product-card{grid-template-columns:150px 1fr}.product-card img{width:150px;height:150px}.shade-grid{grid-template-columns:repeat(4,1fr)}.project-card img{height:190px}.tab-bar{position:sticky;bottom:14px;margin:0 auto 12px}.toast{bottom:35px}}
 @media(max-width:360px){.screen{padding-left:13px;padding-right:13px}.hero-copy{padding-left:18px}.hero-copy h1,.screen-intro h1{font-size:40px}.feature-tile{padding:13px;min-height:132px}.mini-shades{grid-template-columns:repeat(3,1fr);gap:9px}.mini-shade i{height:48px}.tab small{font-size:8px}.tab span{font-size:19px}.heritage-line{gap:8px}.heritage-line small{font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Dedicated long-form story and paint-knowledge screens */
+.content-screen{max-width:900px;padding-top:22px}
+.content-back{display:inline-flex;align-items:center;gap:8px;border:1px solid #fff;background:#ffffffbd;color:var(--red);border-radius:999px;padding:11px 16px;font-size:12px;font-weight:800;margin:0 0 22px;box-shadow:0 5px 15px #5c3b2b0a}
+.content-screen .section-kicker,.content-screen .micro-label{font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--red)}
+.content-screen h2{font:700 clamp(30px,7vw,48px)/1.12 var(--serif);letter-spacing:-.035em;margin:12px 0 18px;color:var(--ink)}
+.content-screen h2 em,.content-screen h3 em{color:var(--red);font-style:normal}
+.content-screen p{font-size:14px;line-height:1.75;color:#59636c}
+.intro-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:start;margin:12px 0 24px}
+.intro-grid h2{margin-top:0}
+.intro-text p{margin:0 0 16px}
+.legacy-intro,.legacy-closing,.knowledge-intro,.knowledge-closing{padding:22px;background:#fff;border:1px solid #fff;border-radius:22px;margin:20px 0;box-shadow:0 7px 22px #5c3b2b0a}
+.legacy-intro h3,.knowledge-closing h3{font:700 25px/1.2 var(--serif);margin:10px 0}
+.generation-list{display:grid;gap:14px;margin:18px 0}
+.generation-card{display:grid;grid-template-columns:54px 1fr;gap:14px;padding:20px;background:#fff;border:1px solid #fff;border-radius:22px;box-shadow:0 7px 22px #5c3b2b0a}
+.generation-marker{display:flex;flex-direction:column;align-items:center;color:var(--red);font-weight:800}
+.generation-marker span{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#f9e6e8}
+.generation-marker i{display:block;width:1px;flex:1;background:#ead5d5;margin-top:8px}
+.generation-label{font-size:9px;font-weight:800;letter-spacing:.12em;color:var(--red);text-transform:uppercase}
+.generation-content h3{font:700 24px/1.2 var(--serif);margin:8px 0}
+.generation-content p{margin:0 0 12px}
+.generation-content .generation-dates{font-size:11px;color:#8a7474;font-weight:700}
+.generation-content .generation-legacy{padding:13px 15px;background:#faf1ef;border-left:3px solid var(--red);border-radius:0 12px 12px 0}
+.next-generation-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.next-generation-grid>div{padding:15px;background:#faf7f4;border-radius:15px}
+.next-generation-grid h4{font:700 17px var(--serif);margin:0 0 8px}
+.knowledge-screen .section-heading{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:end}
+.knowledge-screen .section-heading h2{font-size:clamp(34px,8vw,54px)}
+.knowledge-screen .section-heading p{margin:0 0 18px}
+.knowledge-block{margin:22px 0;padding:20px;background:#fff;border:1px solid #fff;border-radius:22px;box-shadow:0 7px 22px #5c3b2b0a}
+.knowledge-subhead{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;margin-bottom:16px}
+.knowledge-subhead>span{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#f9e6e8;color:var(--red);font-size:11px;font-weight:800}
+.knowledge-subhead h3{font:700 22px/1.2 var(--serif);margin:2px 0 6px}
+.knowledge-subhead p{font-size:12px;margin:0}
+.ingredient-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.ingredient-card{padding:12px;background:#faf7f4;border-radius:15px}
+.ingredient-card h4,.paint-layers h4{font:700 16px var(--serif);margin:10px 0 5px}
+.ingredient-card p,.paint-layers p{font-size:11px;line-height:1.55;margin:0}
+.ingredient-visual{height:58px;border-radius:11px;background:#f1e6df;display:flex;align-items:center;justify-content:center;gap:5px;overflow:hidden}
+.ingredient-visual span,.ingredient-visual i,.ingredient-visual b{display:block;width:15px;height:32px;border-radius:8px;background:#d8ad9b}
+.ingredient-pigment i:nth-child(2n){background:#aabfa3}.ingredient-pigment i:nth-child(3n){background:#a9c8da}
+.ingredient-solvent span{height:25px;border-radius:50% 50% 55% 55%;background:#83b3b2}
+.ingredient-additives b{width:10px;height:10px;border-radius:50%;background:#c91532}
+.knowledge-note{padding:12px 14px;background:#f8f3ef;border-radius:12px;font-size:11px!important;margin:14px 0 0!important}
+.table-scroll{overflow-x:auto;max-width:100%;border-radius:13px}
+.knowledge-table{width:100%;border-collapse:collapse;min-width:540px;font-size:11px;text-align:left}
+.knowledge-table th,.knowledge-table td{padding:11px 12px;border-bottom:1px solid #eee7e2;vertical-align:top;line-height:1.5}
+.knowledge-table thead th{background:#f8eeec;color:var(--red);font-weight:800}
+.knowledge-table tbody th{font-weight:700;color:var(--ink);width:25%}
+.paint-layers{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.paint-layers article{padding:12px;background:#faf7f4;border-radius:14px}
+.layer-number{font-size:10px;color:var(--red);font-weight:800}
+.layer-swatch{height:34px;border-radius:8px;margin-top:8px;background:#d8c7b6}
+.layer-primer{background:#d5d9d0}.layer-undercoat{background:#e9e2d8}.layer-topcoat{background:#c91532}
+.coating-diagram-image{margin:18px 0 0;padding:10px;border:1px solid #eee7e2;border-radius:14px;overflow:hidden}
+.coating-diagram-image img{display:block;width:100%;height:auto}
+@media(max-width:600px){.intro-grid,.knowledge-screen .section-heading{grid-template-columns:1fr;gap:4px}.generation-card{grid-template-columns:34px 1fr;padding:15px;gap:10px}.generation-content h3{font-size:21px}.next-generation-grid{grid-template-columns:1fr}.ingredient-grid{grid-template-columns:1fr 1fr}.paint-layers{grid-template-columns:1fr 1fr}.knowledge-block{padding:15px}.knowledge-table{min-width:510px}.content-screen{padding-left:14px;padding-right:14px}}
