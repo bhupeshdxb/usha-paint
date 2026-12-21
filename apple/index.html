@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f8f3ef">
+<meta name="description" content="Explore USHA PAINTS products, colours, paint knowledge and room colour previews in a new mobile experience.">
+<title>USHA PAINTS — A new way to explore colour</title>
+<link rel="icon" href="../assets/app-icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="apple.css">
+</head>
+<body>
+<header class="app-header">
+  <a class="brand" href="#home" aria-label="USHA PAINTS home"><img src="../assets/usha-logo.jpg" alt="USHA PAINTS"></a>
+  <div class="header-actions"><a class="glass-icon" href="../index.html" aria-label="Open classic website" title="Classic website">↗</a><button class="glass-icon" id="menuButton" aria-label="Open more options">•••</button></div>
+</header>
+<main id="appMain">
+<section class="screen active" id="home" data-screen="home">
+  <div class="home-hero">
+    <div class="hero-copy"><span class="eyebrow">A legacy of colour since 1981</span><h1>Give your<br>walls a <em>life.</em></h1><p>Thoughtful colours and dependable finishes for beautiful, lasting spaces.</p><div class="hero-actions"><button class="primary" data-go="products">Explore products <span>→</span></button><button class="secondary" data-go="colours">◉ Try colours</button></div></div>
+    <img class="hero-photo" src="../assets/hero-interior.jpg" alt="Beautiful living room interior">
+  </div>
+  <div class="heritage-line"><strong>✳ Established 1981</strong><span></span><small>Trust · Quality · Service</small></div>
+  <div class="feature-grid">
+    <button class="feature-tile blue" data-go="products"><span class="tile-icon">▣</span><b>Products</b><small>Explore our complete range of paints</small><i>↗</i></button>
+    <button class="feature-tile rose" data-go="colours"><span class="tile-icon">◉</span><b>Colour World</b><small>Discover 16,000+ shades with tinting</small><i>↗</i></button>
+    <button class="feature-tile green" data-go="visualiser"><span class="tile-icon">▧</span><b>Paint Visualiser</b><small>Try colours on your own room photo</small><i>↗</i></button>
+    <button class="feature-tile sand" data-go="projects"><span class="tile-icon">⌂</span><b>Projects</b><small>See spaces painted with USHA</small><i>↗</i></button>
+  </div>
+  <article class="highlight-card"><img src="../assets/colour-shades-1.jpg" alt="USHA PAINTS colour shade cards"><div><span class="eyebrow">A world of possibilities</span><h2>Find a shade<br>that feels like you.</h2><button class="text-action" data-go="colours">Explore Colour World →</button></div></article>
+  <div class="stat-row"><div><b>1981</b><span>Established</span></div><div><b>16,000+</b><span>Shade capability</span></div><div><b>200+</b><span>Cities and towns</span></div></div>
+</section>
+
+<section class="screen" id="products" data-screen="products">
+  <div class="screen-intro"><span class="eyebrow">Made for every surface</span><h1>Explore<br><em>products.</em></h1><p>Find paint solutions for walls, wood, metal and more.</p></div>
+  <div class="segmented" role="group" aria-label="Product family"><button class="selected" data-product-filter="all">All products</button><button data-product-filter="water">Water-based</button><button data-product-filter="solvent">Solvent-based</button></div>
+  <div class="product-list">
+    <article class="product-card" data-family="water"><img src="../assets/product-interior.jpg" alt="USHA interior emulsion paint"><div><span class="eyebrow">Water-based · Interior & exterior</span><h3>Emulsion paints</h3><p>Interior and exterior emulsion options for a range of wall-finish requirements.</p><button class="text-action" data-enquire="Water based paint — Emulsion paints (interior / exterior)">Enquire about this product →</button></div></article>
+    <article class="product-card" data-family="water"><img src="../assets/product-exterior.jpg" alt="USHA exterior paint"><div><span class="eyebrow">Water-based · Interior</span><h3>Distempers</h3><p>Interior distemper finishes for walls. Confirm product specifications with our team.</p><button class="text-action" data-enquire="Water based paint — Distempers (interior)">Enquire about this product →</button></div></article>
+    <article class="product-card" data-family="water"><img src="../assets/product-metal.jpg" alt="USHA wall primer"><div><span class="eyebrow">Water-based · Interior & exterior</span><h3>Wall primers</h3><p>Primer options for interior and exterior wall surfaces.</p><button class="text-action" data-enquire="Water based paint — Wall primers (interior / exterior)">Enquire about this product →</button></div></article>
+    <article class="product-card" data-family="water"><img src="../assets/product-interior.jpg" alt="USHA premium emulsion"><div><span class="eyebrow">Water-based · Interior & exterior</span><h3>Premium finish emulsion</h3><p>Premium finish emulsion options for both interior and exterior use.</p><button class="text-action" data-enquire="Water based paint — Premium finish emulsion (both)">Enquire about this product →</button></div></article>
+    <article class="product-card" data-family="solvent"><img src="../assets/product-enamel.jpg" alt="USHA enamel paint"><div><span class="eyebrow">Solvent-based</span><h3>Enamel paint</h3><p>Solvent-based enamel paint for wood and metal surfaces.</p><button class="text-action" data-enquire="Solvent based paint — Enamel paint">Enquire about this product →</button></div></article>
+    <article class="product-card" data-family="solvent"><img src="../assets/product-metal.jpg" alt="USHA red oxide primer"><div><span class="eyebrow">Solvent-based</span><h3>Red oxide primer</h3><p>Solvent-based primer for metal surfaces.</p><button class="text-action" data-enquire="Solvent based paint — Red oxide primer">Enquire about this product →</button></div></article>
+  </div>
+  <a class="brochure-card" href="../assets/USHA%20PAINTS%20BROCHURE.pdf" target="_blank" rel="noopener"><span>↓</span><div><b>USHA PAINTS brochure</b><small>View the product brochure</small></div><i>↗</i></a>
+</section>
+
+<section class="screen" id="colours" data-screen="colours">
+  <div class="screen-intro colour-intro"><span class="eyebrow">16,000+ possibilities</span><h1>Find your<br><em>colour.</em></h1><p>Explore shades and discover a palette for your space.</p></div>
+  <label class="search-box"><span>⌕</span><input id="shadeSearch" type="search" placeholder="Search a colour name or code"></label>
+  <div class="chip-row" id="shadeFilters"><button class="selected" data-shade-filter="all">All shades</button><button data-shade-filter="neutral">Neutrals</button><button data-shade-filter="green">Greens</button><button data-shade-filter="blue">Blues</button><button data-shade-filter="warm">Warm tones</button></div>
+  <div class="palette-heading"><h2>Popular shades</h2><span>Curated preview palette</span></div>
+  <div class="shade-grid" id="shadeGrid">
+    <button class="shade-card" data-name="Warm ivory" data-code="U-1001" data-group="neutral" data-colour="#F2E8D5"><i style="--swatch:#F2E8D5"></i><b>Warm Ivory</b><small>U-1001</small></button>
+    <button class="shade-card" data-name="Soft beige" data-code="U-1007" data-group="neutral" data-colour="#D9D0BE"><i style="--swatch:#D9D0BE"></i><b>Soft Beige</b><small>U-1007</small></button>
+    <button class="shade-card" data-name="Sand beige" data-code="U-1012" data-group="warm" data-colour="#DCC6A9"><i style="--swatch:#DCC6A9"></i><b>Sand Beige</b><small>U-1012</small></button>
+    <button class="shade-card" data-name="Warm taupe" data-code="U-1024" data-group="warm" data-colour="#C9B7A7"><i style="--swatch:#C9B7A7"></i><b>Warm Taupe</b><small>U-1024</small></button>
+    <button class="shade-card" data-name="Mint breeze" data-code="U-2008" data-group="green" data-colour="#C7D9C1"><i style="--swatch:#C7D9C1"></i><b>Mint Breeze</b><small>U-2008</small></button>
+    <button class="shade-card" data-name="Sage green" data-code="U-2021" data-group="green" data-colour="#AABFA3"><i style="--swatch:#AABFA3"></i><b>Sage Green</b><small>U-2021</small></button>
+    <button class="shade-card" data-name="Sky blue" data-code="U-3009" data-group="blue" data-colour="#A9C8DA"><i style="--swatch:#A9C8DA"></i><b>Sky Blue</b><small>U-3009</small></button>
+    <button class="shade-card" data-name="Lavender mist" data-code="U-3018" data-group="blue" data-colour="#BDB7CF"><i style="--swatch:#BDB7CF"></i><b>Lavender Mist</b><small>U-3018</small></button>
+    <button class="shade-card" data-name="Peach blush" data-code="U-4011" data-group="warm" data-colour="#E7B9A8"><i style="--swatch:#E7B9A8"></i><b>Peach Blush</b><small>U-4011</small></button>
+    <button class="shade-card" data-name="Ocean calm" data-code="U-3022" data-group="blue" data-colour="#83B3B2"><i style="--swatch:#83B3B2"></i><b>Ocean Calm</b><small>U-3022</small></button>
+    <button class="shade-card" data-name="Terracotta" data-code="U-4028" data-group="warm" data-colour="#C47E62"><i style="--swatch:#C47E62"></i><b>Terracotta</b><small>U-4028</small></button>
+    <button class="shade-card" data-name="Olive leaf" data-code="U-2040" data-group="green" data-colour="#899A73"><i style="--swatch:#899A73"></i><b>Olive Leaf</b><small>U-2040</small></button>
+  </div>
+  <p class="fine-print">These are illustrative screen previews, not an official shade-card catalogue. USHA PAINTS' in-house tinting facility can supply more than 16,000 shades from Colour Cosmos. Confirm your final shade using a physical shade card.</p>
+  <button class="primary full" data-go="visualiser">Try a shade in your room →</button>
+</section>
+
+<section class="screen" id="visualiser" data-screen="visualiser">
+  <div class="screen-intro"><span class="eyebrow">Preview before you paint</span><h1>Paint<br><em>visualiser.</em></h1><p>Upload a room photo, brush over a wall and explore a new shade. Your photo stays on this device.</p></div>
+  <div class="visual-card">
+    <div class="visual-toolbar"><label class="upload-button" for="roomUpload">＋ Upload photo</label><input id="roomUpload" type="file" accept="image/jpeg,image/png,image/webp" hidden><button id="clearMask" class="tool-button">Clear selection</button></div>
+    <div class="canvas-shell"><canvas id="roomCanvas" aria-label="Room colour preview canvas"></canvas><div class="canvas-empty" id="canvasEmpty"><span>▧</span><b>Your room preview</b><small>Choose a clear, well-lit room photo</small></div></div>
+    <div class="brush-row"><span>Brush size</span><input id="brushSize" type="range" min="12" max="100" value="42"><output id="brushOutput">42 px</output></div>
+    <div class="palette-heading"><h2>Choose a shade</h2><span id="selectedShadeLabel">Warm Ivory · U-1001</span></div>
+    <div class="mini-shades">
+      <button class="mini-shade selected" data-colour="#F2E8D5" data-shade="Warm Ivory · U-1001"><i style="--swatch:#F2E8D5"></i><span>Ivory</span></button>
+      <button class="mini-shade" data-colour="#AABFA3" data-shade="Sage Green · U-2021"><i style="--swatch:#AABFA3"></i><span>Sage</span></button>
+      <button class="mini-shade" data-colour="#A9C8DA" data-shade="Sky Blue · U-3009"><i style="--swatch:#A9C8DA"></i><span>Sky</span></button>
+      <button class="mini-shade" data-colour="#C47E62" data-shade="Terracotta · U-4028"><i style="--swatch:#C47E62"></i><span>Clay</span></button>
+      <button class="mini-shade" data-colour="#BDB7CF" data-shade="Lavender Mist · U-3018"><i style="--swatch:#BDB7CF"></i><span>Lavender</span></button>
+      <button class="mini-shade" data-colour="#83B3B2" data-shade="Ocean Calm · U-3022"><i style="--swatch:#83B3B2"></i><span>Ocean</span></button>
+    </div>
+    <div class="brush-row strength-row"><span>Colour strength</span><input id="colourStrength" type="range" min="15" max="85" value="55"><output id="strengthOutput">55%</output></div>
+    <div class="visual-actions"><button class="primary" id="downloadPreview" disabled>↓ Save preview</button><button class="secondary" id="resetRoom">Reset photo</button></div>
+  </div>
+  <p class="fine-print">Use the brush to mark the wall area. The preview is illustrative; screen settings, lighting and surface texture affect appearance. Confirm shades with USHA PAINTS before painting.</p>
+</section>
+
+<section class="screen" id="projects" data-screen="projects">
+  <div class="screen-intro"><span class="eyebrow">Work in colour</span><h1>Spaces painted<br><em>with USHA.</em></h1><p>Project photographs from the USHA PAINTS company presentation.</p></div>
+  <div class="chip-row" id="projectFilters"><button class="selected" data-project-filter="all">All</button><button data-project-filter="residential">Residential</button><button data-project-filter="institutional">Institutional</button><button data-project-filter="industrial">Industrial</button></div>
+  <div class="project-list">
+    <article class="project-card" data-type="institutional"><img src="../assets/story-gmers.jpg" alt="Institutional project"><div><span class="eyebrow">Institutional project</span><h3>Institutional projects and many more</h3></div></article>
+    <article class="project-card" data-type="industrial"><img src="../assets/project-institution.jpg" alt="Five Star Engineers project"><div><span class="eyebrow">Industrial project</span><h3>Five Star Engineers</h3></div></article>
+    <article class="project-card" data-type="institutional"><img src="../assets/project-school.jpg" alt="My Apple School Sanskar Foundation"><div><span class="eyebrow">Institutional project</span><h3>My Apple School, Sanskar Foundation</h3></div></article>
+    <article class="project-card" data-type="residential"><img src="../assets/project-residential.jpg" alt="Residential exterior"><div><span class="eyebrow">Residential</span><h3>Residential exteriors</h3></div></article>
+    <article class="project-card" data-type="residential"><img src="../assets/project-residential-modern.jpg" alt="Modern residential exterior"><div><span class="eyebrow">Residential</span><h3>Modern residential exterior</h3></div></article>
+    <article class="project-card" data-type="residential"><img src="../assets/project-residential-interior.jpg" alt="Residential interior"><div><span class="eyebrow">Residential</span><h3>Residential interiors</h3></div></article>
+    <article class="project-card" data-type="residential"><img src="../assets/project-apartment-building.jpg" alt="Apartment building"><div><span class="eyebrow">Residential</span><h3>Apartment building</h3></div></article>
+    <article class="project-card" data-type="residential"><img src="../assets/project-residential-home.jpg" alt="Residential home"><div><span class="eyebrow">Residential</span><h3>Residential home</h3></div></article>
+  </div>
+</section>
+
+<section class="screen" id="more" data-screen="more">
+  <div class="screen-intro"><span class="eyebrow">Discover USHA PAINTS</span><h1>More about<br><em>our world.</em></h1><p>Knowledge, experience and support to help you choose with confidence.</p></div>
+  <div class="more-list">
+    <button data-go="knowledge"><span class="more-icon">✦</span><span><b>Paint knowledge</b><small>Learn about paint types, ingredients and finishes</small></span><i>›</i></button>
+    <button data-go="about"><span class="more-icon">◌</span><span><b>Our story</b><small>Three generations of paint industry experience</small></span><i>›</i></button>
+    <a href="../assets/USHA%20PAINTS%20BROCHURE.pdf" target="_blank" rel="noopener"><span class="more-icon">↓</span><span><b>Brochure & catalogue</b><small>View product information</small></span><i>›</i></a>
+    <button data-go="contact"><span class="more-icon">♡</span><span><b>Get in touch</b><small>Talk to the USHA PAINTS team</small></span><i>›</i></button>
+    <a href="../index.html"><span class="more-icon">↗</span><span><b>Classic website</b><small>Open the existing USHA PAINTS website</small></span><i>›</i></a>
+  </div>
+  <div class="knowledge-card" id="knowledge"><span class="eyebrow">Paint knowledge</span><h2>Paint is more than just colour.</h2><p>Paint is a protective and decorative coating. Its binder or resin forms the film that adheres to a surface; pigments provide colour and opacity; solvents or diluents give the paint its application consistency; and fillers and additives help with texture, flow, drying and stability.</p><p>Different surfaces and environments require different paint types and application systems. Surface preparation, primer and topcoat all contribute to the final result.</p><button class="text-action" data-go="products">Explore paint products →</button></div>
+  <div class="about-card" id="about"><img src="../assets/story-gmers.jpg" alt="USHA PAINTS project"><div><span class="eyebrow">Established 1981 · Vadodara</span><h2>Experience you can see. Quality you can trust.</h2><p>Founded in 1981, USHA PAINTS brings together generations of experience in the paint industry and a commitment to helping customers choose the right finish for every surface.</p><p>Our company presentation records a presence across more than 200 cities, towns and villages, including Gujarat, Rajasthan, Madhya Pradesh, Karnataka, Tamil Nadu and Kerala.</p></div></div>
+  <div class="contact-card" id="contact"><span class="eyebrow">Let’s start a conversation</span><h2>Bring your next<br><em>idea to life.</em></h2>
+    <form class="enquiry-form" action="https://formsubmit.co/ushapaints1981@gmail.com" method="POST">
+      <input type="hidden" name="_subject" value="New enquiry from USHA PAINTS Apple experience"><input type="hidden" name="_template" value="table"><input type="hidden" name="_captcha" value="false"><input type="hidden" name="_next" value="https://usha-paint.vercel.app/apple/?enquiry=sent">
+      <label>Your name<input name="name" autocomplete="name" required placeholder="Enter your name"></label>
+      <label>Phone number<input name="phone" type="tel" autocomplete="tel" required placeholder="Your contact number"></label>
+      <label>I'm interested in<select name="interest" id="enquiryInterest" required><option value="">Select a product / service</option><option>Solvent based paint — Enamel paint</option><option>Solvent based paint — Red oxide primer</option><option>Water based paint — Wall primers (interior / exterior)</option><option>Water based paint — Distempers (interior)</option><option>Water based paint — Emulsion paints (interior / exterior)</option><option>Water based paint — Premium finish emulsion (both)</option><option>Dealer / distributor enquiry</option><option>Colour selection</option><option>Other</option></select></label>
+      <label>Your message<textarea name="message" rows="3" required placeholder="Tell us a little about your requirement"></textarea></label>
+      <button class="primary full" type="submit">Send enquiry →</button><small class="form-note">Your details will be sent to the USHA PAINTS team.</small>
+    </form>
+    <div class="contact-details"><a href="tel:+918000932228">☎ +91 80009 32228</a><a href="mailto:ushapaints1981@gmail.com">✉ ushapaints1981@gmail.com</a><p>C/21, Sardar Estate, Ajwa Road,<br>Vadodara – 390019, Gujarat, India</p></div>
+  </div>
+</section>
+</main>
+<nav class="tab-bar" aria-label="App navigation">
+  <button class="tab active" data-tab="home"><span>⌂</span><small>Home</small></button><button class="tab" data-tab="products"><span>▣</span><small>Products</small></button><button class="tab" data-tab="colours"><span>◉</span><small>Colours</small></button><button class="tab" data-tab="visualiser"><span>▧</span><small>Visualiser</small></button><button class="tab" data-tab="projects"><span>▤</span><small>Projects</small></button><button class="tab" data-tab="more"><span>•••</span><small>More</small></button>
+</nav>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="apple.js"></script>
+</body>
+</html>
