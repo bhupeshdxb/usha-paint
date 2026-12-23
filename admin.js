@@ -48,7 +48,7 @@ function render(){
  $("#editor").append(card);
  });
 }
-$("#login-form").addEventListener("submit",async e=>{e.preventDefault();$("#login-error").textContent="";try{await api("/api/admin",{method:"POST",body:JSON.stringify({action:"login",password:$("#password").value})});const d=await api("/api/admin");if(!d.authenticated)throw Error("Sign in could not be verified.");await loadContent();showDashboard()}catch(err){$("#login-error").textContent=err.message}});
+$("#login-form").addEventListener("submit",async e=>{e.preventDefault();$("#login-error").textContent="";try{await api("/api/admin",{method:"POST",body:JSON.stringify({action:"login",password:$("#password").value})});const d=await loadContent();showDashboard()}catch(err){$("#login-error").textContent=err.message}});
 $("#logout").onclick=async()=>{await api("/api/admin",{method:"POST",body:JSON.stringify({action:"logout"})});location.reload()};
 $("#tabs").addEventListener("click",e=>{const b=e.target.closest("button[data-tab]");if(!b)return;state.tab=b.dataset.tab;$("#tabs").querySelectorAll("button").forEach(x=>x.classList.toggle("active",x===b));render()});
 $("#add").onclick=()=>{const item={};fields[state.tab].forEach(([k])=>item[k]="");if(state.tab==="products"||state.tab==="projects"){item.image="";item.originalImage=""}(state.tab==="news"?state.news:state.content[state.tab]).push(item);render()};
