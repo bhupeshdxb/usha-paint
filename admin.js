@@ -11,8 +11,9 @@ function imageManager(item,section){
  const title=document.createElement("div");title.className="image-manager-title";title.textContent=section==="products"?"Product photograph":"Project photograph";box.append(title);
  const img=document.createElement("img");img.className="image-preview";img.alt=item.alt||item.name||"Current image";img.src=item.image?"/"+item.image:"";img.hidden=!item.image;box.append(img);
  const path=document.createElement("small");path.className="image-path";path.textContent=item.image||"No image selected";box.append(path);
+ const hint=document.createElement("p");hint.className="image-help";hint.textContent="Reuse a photograph already on the website, or upload a new one from your computer.";box.append(hint);
  const actions=document.createElement("div");actions.className="image-actions";
- const choose=document.createElement("button");choose.type="button";choose.className="quiet";choose.textContent="Choose from image library";
+ const choose=document.createElement("button");choose.type="button";choose.className="quiet";choose.textContent="Browse existing photos";choose.setAttribute("aria-label","Browse existing website photographs");
  choose.onclick=async()=>{try{const d=await api("/api/images");state.library=d.images||[];openLibrary(item,section)}catch(e){alert(e.message)}};
  const upload=document.createElement("label");upload.className="upload-button";upload.textContent="Upload new image";
  const file=document.createElement("input");file.type="file";file.accept="image/jpeg,image/png,image/webp";file.hidden=true;
