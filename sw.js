@@ -1,4 +1,4 @@
-const CACHE_NAME = "usha-paints-v17";
+const CACHE_NAME = "usha-paints-v18";
 const APP_SHELL = [
   "/",
   "/index.html",
@@ -10,6 +10,7 @@ const APP_SHELL = [
   "/script.js",
   "/manifest.webmanifest",
   "/assets/app-icon.svg",
+  "/assets/apple-touch-icon.png",
   "/assets/usha-logo.jpg",
   "/assets/story-gmers.jpg",
   "/assets/product-interior.jpg",
