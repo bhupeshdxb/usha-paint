@@ -8,7 +8,7 @@ async function loadContent(){state.content=await(await fetch("/data/site-content
 function showDashboard(){$("#login").hidden=true;$("#dashboard").hidden=false;render()}
 function imageManager(item,section){
  const box=document.createElement("div");box.className="image-manager";
- const title=document.createElement("div");title.className="image-manager-title";title.textContent="Project photograph";box.append(title);
+ const title=document.createElement("div");title.className="image-manager-title";title.textContent=section==="products"?"Product photograph":"Project photograph";box.append(title);
  const img=document.createElement("img");img.className="image-preview";img.alt=item.alt||item.name||"Current image";img.src=item.image?"/"+item.image:"";img.hidden=!item.image;box.append(img);
  const path=document.createElement("small");path.className="image-path";path.textContent=item.image||"No image selected";box.append(path);
  const actions=document.createElement("div");actions.className="image-actions";
