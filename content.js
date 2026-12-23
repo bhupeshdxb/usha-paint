@@ -1,0 +1,9 @@
+(() => {
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+fetch("/data/site-content.json",{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("Content unavailable");return r.json()}).then(data=>{
+const families=[...document.querySelectorAll(".product-family")];
+if(families.length){for(let i=0;i<families.length;i++){const family=families[i],category=i===0?"Water-based paints":"Solvent-based paints";const products=(data.products||[]).filter(p=>p.category===category);const grid=family.querySelector(".product-grid");if(grid)grid.innerHTML=products.map(p=>'<article class="product-card"><div class="product-photo"><img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.alt||p.name)+'"></div><div class="product-meta"><span>'+esc(p.category.toUpperCase())+'</span><h3>'+esc(p.name)+'</h3><p>'+esc(p.description)+'</p></div></article>').join("")}}
+const projects=document.querySelector(".project-gallery");if(projects)projects.innerHTML=(data.projects||[]).map(p=>'<figure class="project"><img loading="lazy" src="'+esc(p.image)+'" alt="'+esc(p.alt||p.name)+'"><figcaption><span>'+esc(p.category)+'</span><b>'+esc(p.name)+'</b></figcaption></figure>').join("");
+const testimonials=document.querySelector(".testimonial-grid");if(testimonials)testimonials.innerHTML=(data.testimonials||[]).map(t=>'<article class="testimonial-card"><div class="testimonial-quote" aria-hidden="true">“</div><p>'+esc(t.quote)+'</p><div class="testimonial-person"><strong>'+esc(t.name)+'</strong>'+(t.location?'<span>'+esc(t.location)+'</span>':"")+'</div>'+(t.topic?'<span class="testimonial-topic">'+esc(t.topic)+'</span>':"")+'</article>').join("");
+}).catch(e=>console.warn("USHA PAINTS editable content:",e));
+})();
