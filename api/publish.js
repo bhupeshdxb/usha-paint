@@ -29,6 +29,7 @@ module.exports=async function(req,res){
       safeUploads.push(item);
     }
     const files=[{path:"data/site-content.json",content:JSON.stringify(content,null,2)}];
+    if(body.news && Array.isArray(body.news.articles)) files.push({path:"data/news.json",content:JSON.stringify(body.news,null,2)});
     for(const u of safeUploads) files.push({path:u.path,b64:u.base64});
     const results=[];
     for(const f of files){
