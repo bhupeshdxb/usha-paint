@@ -1,0 +1,166 @@
+{
+  "products": [
+    {
+      "category": "Water-based paints",
+      "name": "Wall primers",
+      "description": "Wall primer options for interior and exterior surfaces, as listed in the USHA PAINTS product range.",
+      "image": "assets/product-metal.jpg",
+      "alt": "USHA wall primer product",
+      "originalImage": "assets/product-metal.jpg"
+    },
+    {
+      "category": "Water-based paints",
+      "name": "Distempers",
+      "description": "Interior distemper finishes for walls. Product specifications can be confirmed with the USHA PAINTS team.",
+      "image": "assets/product-exterior.jpg",
+      "alt": "USHA distemper product",
+      "originalImage": "assets/product-exterior.jpg"
+    },
+    {
+      "category": "Water-based paints",
+      "name": "Emulsion paints",
+      "description": "Interior and exterior emulsion paint options for a range of wall-finish requirements.",
+      "image": "assets/product-interior.jpg",
+      "alt": "USHA emulsion paint product",
+      "originalImage": "assets/product-interior.jpg"
+    },
+    {
+      "category": "Water-based paints",
+      "name": "Premium finish emulsion",
+      "description": "Premium finish emulsion options for both interior and exterior use. Further product details are available from USHA PAINTS.",
+      "image": "assets/product-interior.jpg",
+      "alt": "USHA premium finish emulsion",
+      "originalImage": "assets/product-interior.jpg"
+    },
+    {
+      "category": "Solvent-based paints",
+      "name": "Enamel paint",
+      "description": "Solvent-based enamel paint for wood and metal surfaces. Please contact USHA PAINTS for product-specific finish and shade details.",
+      "image": "assets/product-enamel.jpg",
+      "alt": "USHA enamel paint product",
+      "originalImage": "assets/product-enamel.jpg"
+    },
+    {
+      "category": "Solvent-based paints",
+      "name": "Red oxide primer",
+      "description": "Solvent-based primer for metal surfaces, included in the USHA PAINTS product range.",
+      "image": "assets/product-metal.jpg",
+      "alt": "USHA red oxide primer product",
+      "originalImage": "assets/product-metal.jpg"
+    }
+  ],
+  "projects": [
+    {
+      "category": "Institutional project",
+      "name": "Institutional Projects and Many More ",
+      "image": "assets/story-gmers.jpg",
+      "alt": "Institutional project building",
+      "originalImage": "assets/story-gmers.jpg"
+    },
+    {
+      "category": "Industrial project",
+      "name": "Five Star Engineers",
+      "image": "assets/project-institution.jpg",
+      "alt": "Five Star Engineers project",
+      "originalImage": "assets/project-institution.jpg"
+    },
+    {
+      "category": "Institutional project",
+      "name": "My Apple School, Sanskar Foundation",
+      "image": "assets/project-school.jpg",
+      "alt": "My Apple School building",
+      "originalImage": "assets/project-school.jpg"
+    },
+    {
+      "category": "Residential project",
+      "name": "Residential exteriors",
+      "image": "assets/project-residential.jpg",
+      "alt": "Residential exterior",
+      "originalImage": "assets/project-residential.jpg"
+    },
+    {
+      "category": "Residential project",
+      "name": "Modern residential exterior",
+      "image": "assets/project-residential-modern.jpg",
+      "alt": "Modern residential exterior",
+      "originalImage": "assets/project-residential-modern.jpg"
+    },
+    {
+      "category": "Residential project",
+      "name": "Residential interiors",
+      "image": "assets/project-residential-interior.jpg",
+      "alt": "Residential interior",
+      "originalImage": "assets/project-residential-interior.jpg"
+    },
+    {
+      "category": "Residential project",
+      "name": "Apartment building",
+      "image": "assets/project-apartment-building.jpg",
+      "alt": "Apartment building",
+      "originalImage": "assets/project-apartment-building.jpg"
+    },
+    {
+      "category": "Residential project",
+      "name": "Residential home",
+      "image": "assets/project-residential-home.jpg",
+      "alt": "Residential home",
+      "originalImage": "assets/project-residential-home.jpg"
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "The quality of the paint and the finish have been impressive. The products deliver a neat, consistent look, and the overall experience has given me confidence in choosing USHA PAINTS.",
+      "name": "Bhupesh Mehta",
+      "location": "Ahmedabad",
+      "topic": "Paint quality · Finish"
+    },
+    {
+      "quote": "What I value most is the combination of product quality and responsive service. It is reassuring to work with a team that understands requirements and helps find a suitable paint solution.",
+      "name": "Girish Bhagat",
+      "location": "Vadodara",
+      "topic": "Service · Product guidance"
+    },
+    {
+      "quote": "USHA PAINTS offers a good balance of quality and value. The finish looks good, the range is useful for different applications, and the service makes the overall experience worthwhile.",
+      "name": "Naresh Mehta",
+      "location": "Vadodara",
+      "topic": "Value for money · Product range"
+    },
+    {
+      "quote": "A good paint finish starts with the right product. I appreciate the attention to quality and the practical guidance that helps make the painting work smoother.",
+      "name": "Yashvi Talati",
+      "location": "",
+      "topic": "Quality · Guidance"
+    },
+    {
+      "quote": "The paint gives the surface a fresh, attractive appearance. The finish and overall performance have made it a product I would be happy to consider again.",
+      "name": "Pinakin Mehta",
+      "location": "",
+      "topic": "Appearance · Performance"
+    },
+    {
+      "quote": "Timely support and a helpful approach make a real difference. The team listens to the requirement and helps with a practical solution instead of simply recommending a product.",
+      "name": "Hiral Mehta",
+      "location": "",
+      "topic": "Customer service"
+    },
+    {
+      "quote": "For a painting project, it is important to get dependable quality at a sensible price. USHA PAINTS offers a reassuring balance of both.",
+      "name": "Raju Choksi",
+      "location": "",
+      "topic": "Value for money"
+    },
+    {
+      "quote": "The range of products makes it easier to find options for different surfaces and needs. I also appreciate having a team available to help with product selection.",
+      "name": "Yogesh",
+      "location": "",
+      "topic": "Product range · Support"
+    },
+    {
+      "quote": "A dependable paint partner is one that brings together consistent products, helpful service and fair value. That combination is what makes the experience positive.",
+      "name": "Chintan Prajapati",
+      "location": "",
+      "topic": "Overall experience"
+    }
+  ]
+}
