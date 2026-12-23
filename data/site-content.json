@@ -1,0 +1,116 @@
+{
+  "products": [
+    {
+      "category": "Water-based paints",
+      "name": "Wall primers",
+      "description": "Wall primer options for interior and exterior surfaces, as listed in the USHA PAINTS product range.",
+      "image": "assets/product-metal.jpg",
+      "alt": "USHA wall primer product"
+    },
+    {
+      "category": "Water-based paints",
+      "name": "Distempers",
+      "description": "Interior distemper finishes for walls. Product specifications can be confirmed with the USHA PAINTS team.",
+      "image": "assets/product-exterior.jpg",
+      "alt": "USHA distemper product"
+    },
+    {
+      "category": "Water-based paints",
+      "name": "Emulsion paints",
+      "description": "Interior and exterior emulsion paint options for a range of wall-finish requirements.",
+      "image": "assets/product-interior.jpg",
+      "alt": "USHA emulsion paint product"
+    },
+    {
+      "category": "Water-based paints",
+      "name": "Premium finish emulsion",
+      "description": "Premium finish emulsion options for both interior and exterior use. Further product details are available from USHA PAINTS.",
+      "image": "assets/product-interior.jpg",
+      "alt": "USHA premium finish emulsion"
+    },
+    {
+      "category": "Solvent-based paints",
+      "name": "Enamel paint",
+      "description": "Solvent-based enamel paint for wood and metal surfaces. Please contact USHA PAINTS for product-specific finish and shade details.",
+      "image": "assets/product-enamel.jpg",
+      "alt": "USHA enamel paint product"
+    },
+    {
+      "category": "Solvent-based paints",
+      "name": "Red oxide primer",
+      "description": "Solvent-based primer for metal surfaces, included in the USHA PAINTS product range.",
+      "image": "assets/product-metal.jpg",
+      "alt": "USHA red oxide primer product"
+    }
+  ],
+  "projects": [
+    {
+      "category": "Institutional project",
+      "name": "Institutional Projects and Many More",
+      "image": "assets/story-gmers.jpg",
+      "alt": "Institutional project building"
+    },
+    {
+      "category": "Industrial project",
+      "name": "Five Star Engineers",
+      "image": "assets/project-institution.jpg",
+      "alt": "Five Star Engineers project"
+    },
+    {
+      "category": "Institutional project",
+      "name": "My Apple School, Sanskar Foundation",
+      "image": "assets/project-school.jpg",
+      "alt": "My Apple School building"
+    },
+    {
+      "category": "Residential project",
+      "name": "Residential exteriors",
+      "image": "assets/project-residential.jpg",
+      "alt": "Residential exterior"
+    },
+    {
+      "category": "Residential project",
+      "name": "Modern residential exterior",
+      "image": "assets/project-residential-modern.jpg",
+      "alt": "Modern residential exterior"
+    },
+    {
+      "category": "Residential project",
+      "name": "Residential interiors",
+      "image": "assets/project-residential-interior.jpg",
+      "alt": "Residential interior"
+    },
+    {
+      "category": "Residential project",
+      "name": "Apartment building",
+      "image": "assets/project-apartment-building.jpg",
+      "alt": "Apartment building"
+    },
+    {
+      "category": "Residential project",
+      "name": "Residential home",
+      "image": "assets/project-residential-home.jpg",
+      "alt": "Residential home"
+    }
+  ],
+  "testimonials": [
+    {
+      "quote": "The quality of the paint and the finish have been impressive. The products deliver a neat, consistent look, and the overall experience has given me confidence in choosing USHA PAINTS.",
+      "name": "Bhupesh Mehta",
+      "location": "Ahmedabad",
+      "topic": "Paint quality · Finish"
+    },
+    {
+      "quote": "What I value most is the combination of product quality and responsive service. It is reassuring to work with a team that understands requirements and helps find a suitable paint solution.",
+      "name": "Girish Bhagat",
+      "location": "Vadodara",
+      "topic": "Service · Product guidance"
+    },
+    {
+      "quote": "USHA PAINTS offers a good balance of quality and value. The finish looks good, the range is useful for different applications, and the service makes the overall experience worthwhile.",
+      "name": "Naresh Mehta",
+      "location": "Vadodara",
+      "topic": "Value for money · Product range"
+    }
+  ]
+}
