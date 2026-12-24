@@ -1,6 +1,20 @@
 {
-  "updatedAt": "2026-12-23",
+  "updatedAt": "2026-12-24",
   "articles": [
+    {
+      "date": "2026-12-22",
+      "category": "Coatings Technology",
+      "publisher": "Chemical Engineering",
+      "url": "https://www.chemengonline.com/triton-hydrogen-opens-rd-facility-in-the-u-k/",
+      "title": {
+        "en": "New R&D facility advances development of hydrogen-barrier coating",
+        "gu": "હાઇડ્રોજન અવરોધક કોટિંગના વિકાસ માટે નવી સંશોધન અને વિકાસ સુવિધા"
+      },
+      "summary": {
+        "en": "Triton Hydrogen has opened a research and development facility in Washington, Tyne & Wear, UK, to develop and refine Tritonex, a specialist coating designed to limit hydrogen permeation and protect materials in demanding environments. The company reports that testing has shown up to a 95% reduction in hydrogen permeation at pressures of 100 bar. The facility will support further formulation work, preparatory testing and evaluation of potential applications, including hydrogen infrastructure and protection of steel reinforcement in concrete. The reported performance is a company-reported test result; further product validation is still part of the development process. This development illustrates how advanced coatings can serve highly specialised industrial applications beyond conventional decorative paints.",
+        "gu": "Triton Hydrogen એ યુનાઇટેડ કિંગડમના વોશિંગ્ટન, ટાઇન એન્ડ વેર ખાતે સંશોધન અને વિકાસ માટે નવી સુવિધા શરૂ કરી છે. આ સુવિધામાં Tritonex નામના વિશિષ્ટ કોટિંગનું વધુ વિકાસ અને પરીક્ષણ કરવામાં આવશે. આ કોટિંગનો હેતુ હાઇડ્રોજનના પ્રવેશને મર્યાદિત કરવો અને કઠિન પરિસ્થિતિઓમાં સામગ્રીનું રક્ષણ કરવાનો છે. કંપનીના જણાવ્યા મુજબ, 100 બાર દબાણે કરાયેલા પરીક્ષણોમાં હાઇડ્રોજનના પ્રવેશમાં 95% સુધીનો ઘટાડો નોંધાયો છે. નવી સુવિધા કોટિંગની રચનામાં સુધારા, પ્રાથમિક પરીક્ષણો અને હાઇડ્રોજન ઇન્ફ્રાસ્ટ્રક્ચર તથા કોંક્રિટમાં સ્ટીલના સળિયાના રક્ષણ જેવા સંભવિત ઉપયોગોના મૂલ્યાંકનમાં મદદ કરશે. આ કામગીરીનો આંકડો કંપની દ્વારા જણાવાયેલા પરીક્ષણ પરિણામ પર આધારિત છે; ઉત્પાદનના વધુ પ્રમાણિકરણ અને માન્યતા માટેની પ્રક્રિયા હજી ચાલુ છે. આ વિકાસ દર્શાવે છે કે આધુનિક કોટિંગ ટેક્નોલોજી પરંપરાગત ડેકોરેટિવ પેઇન્ટથી આગળ વધીને વિશિષ્ટ ઔદ્યોગિક ઉપયોગોમાં પણ મહત્વની ભૂમિકા ભજવી શકે છે."
+      }
+    },
     {
       "date": "2026-11-17",
       "category": "Sustainability",
